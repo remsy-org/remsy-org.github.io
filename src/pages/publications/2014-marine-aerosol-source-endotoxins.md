@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Marine aerosol as a source for endotoxins in the coastal area"
 authors: "Lang-Yona, N., Lehahn, Y., Herut, B., Burshtein, N., & Rudich, Y."
 journal: "Science of The Total Environment"

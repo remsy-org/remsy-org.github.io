@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Evidence for kilometer-scale biophysical features at the Gulf Stream front"
 authors: "Gray, P., Savelyev, I., Cassar, N., Levy, M., Boss, E., Lehahn, Y., Bourdin, G., Smith, K. A., Windle, A., Gronniger, J., Floge, S., Hunt, D. E., Silsbe, G., Johnson, Z. I., & Johnston, D. W."
 journal: "Journal of Geophysical Research: Oceans"

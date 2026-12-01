@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Dual gene expression profiling provides insights into the role of virus-induced carbon export during a phytoplankton bloom"
 authors: "Sheyn, U., Rosenwasser, S., Lehahn, Y., Barak-Gavish, N., Bidle, K. D., Koren, I., Schatza, D., & Vardi, A."
 journal: "The ISME Journal"

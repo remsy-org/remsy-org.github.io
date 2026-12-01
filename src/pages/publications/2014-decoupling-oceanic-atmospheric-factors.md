@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Decoupling oceanic and atmospheric factors affecting aerosol loading over a cluster of mesoscale North Atlantic eddies"
 authors: "Lehahn, Y., Koren, I., Rudich, Y., Bidle, K. D., Trainic, M., Flores, M., Sharoni, S., & Vardi, A."
 journal: "Geophysical Research Letters"

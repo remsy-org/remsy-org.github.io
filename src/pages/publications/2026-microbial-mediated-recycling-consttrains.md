@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Microbial-mediated recycling constrains the contribution of primary production to export flux in an oligotrophic system"
 authors: "Bar, T., Alkalay, R., Soukhanov, M., Belkin, N., Lehahn, Y., Weinstein, Y., Katz, T., Herut, B., Rahav, E., & Berman-Frank, I."
 journal: "Limnol Oceanogr"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Surface circulation of the eastern Mediterranean Levantine basin: Insights from analyzing 14 years of satellite altimetry data"
 authors: "Amitai, Y., Lehahn, Y., Lazar, A., & Heifetz, E."
 journal: "Journal of Geophysical Research: Oceans"

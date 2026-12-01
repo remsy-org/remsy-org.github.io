@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Production regimes in the Northeast Atlantic: a study based on SeaWiFS chlorophyll and OGCM mixed-layer depth"
 authors: "Lévy, M., Lehahn, Y., André, J.-M., Mémery, L., Loisel, H., & Heifetz, E."
 journal: "Journal of Geophysical Research: Oceans"

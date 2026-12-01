@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Co-variability of smoke and fire in the Amazon basin"
 authors: "Mishra, A., Lehahn, Y., Rudich, Y., & Koren, I."
 journal: "Atmospheric Environment"

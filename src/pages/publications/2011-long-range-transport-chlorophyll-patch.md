@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Long-range transport of a quasi-isolated chlorophyll patch by an Agulhas ring"
 authors: "Lehahn, Y., d'Ovidio, F., Lévy, M., Amitai, Y., & Heifetz, E."
 journal: "Geophysical Research Letters"

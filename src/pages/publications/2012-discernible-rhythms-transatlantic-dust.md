@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Discernible rhythms in the spatio/temporal distributions of transatlantic dust"
 authors: "Ben-Ami, Y., Koren, I., Altaratz, O., Kostinsky, A. B., & Lehahn, Y."
 journal: "Atmospheric Chemistry and Physics"

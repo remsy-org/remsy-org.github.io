@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Observational bounds on atmospheric heating by aerosol absorption: Radiative signature of transatlantic dust"
 authors: "Davidi, A., Koren, I., Kostinsky, A., & Lehahn, Y."
 journal: "Geophysical Research Letters"

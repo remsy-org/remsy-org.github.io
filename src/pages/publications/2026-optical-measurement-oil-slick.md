@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Optical Measurement of Oil Slick Thickness Using Active Interferometry"
 authors: "Obeid, J-P., Lehahn, Y., Solodoch, A., Rahav, E., Treibitz, T., & Shalabney, A."
 journal: "Frontiers in Marine Science"

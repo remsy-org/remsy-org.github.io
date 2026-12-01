@@ -158,6 +158,31 @@ image: /images/news/article-image.jpg
 Your news content here...
 ```
 
+### Adding Publications
+
+Create a new file in `src/pages/publications/year-short-title.md`. Copy the frontmatter of an
+existing paper and keep its first line, `layout: ../../layouts/PublicationLayout.astro`.
+Without it the paper's own page is blank.
+
+```markdown
+---
+layout: ../../layouts/PublicationLayout.astro
+title: "Paper Title"
+authors: "Last, F., Last, F., & Lehahn, Y."
+journal: "Journal Name"
+year: "2026"
+doi: "https://doi.org/10.xxxx/xxxxx"
+url: "https://publisher.example/article"
+preprint: ""
+pdf: false
+openAccess: true
+abstract: "..."
+keywords: ["keyword", "keyword"]
+featured: false
+status: ""            # "submitted" lists it under Submitted
+---
+```
+
 ### Adding Research/Project Pages
 
 Similar structure - create files in `src/pages/research/` or `src/pages/projects/`

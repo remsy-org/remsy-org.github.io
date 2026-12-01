@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Stirring of the northeast Atlantic spring bloom: A Lagrangian analysis based on multi-satellite data"
 authors: "Lehahn, Y., d'Ovidio, F., Lévy, M., & Heifetz, E."
 journal: "Journal of Geophysical Research: Oceans"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Harnessing remote sensing to address critical science questions on ocean-atmosphere interactions"
 authors: "Neukermans, G., Harmel, T., Galí, M., Rudorff, N., Chowdhary, J., Dubovik, O., Hostetler, C., Hu, Y., Jamet, C., Knobelspiesse, K., Lehahn, Y., Litvinov, P., Sayer, A.M., Ward, B., Boss, E., Koren, I., & Miller, L.A."
 journal: "Elementa: Science of the Anthropocene"

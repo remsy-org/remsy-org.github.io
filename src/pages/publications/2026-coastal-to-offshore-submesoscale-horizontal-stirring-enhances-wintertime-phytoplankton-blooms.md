@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Coastal-to-offshore submesoscale horizontal stirring enhances wintertime phytoplankton blooms in the ultra-oligotrophic Eastern Mediterranean Sea"
 authors: "Fadida, Y., Verma, V., Barkan, R., Biton, E., Solodoch, A., & Lehahn, Y."
 journal: "Ocean Science"

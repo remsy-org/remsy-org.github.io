@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Impact of dust storm on phytoplankton bloom over the Arabian Sea: A case study during March 2012"
 authors: "Bali, K., Mishra, A. K., Singh, S., Chandra, S., & Lehahn, Y."
 journal: "Environmental Science and Pollution Research International"

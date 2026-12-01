@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Segmentation and tracking of marine cellular clouds observed by geostationary satellites"
 authors: "Gufan, A., Lehahn, Y., Fredj, E., Price, C., Kurchin, R., & Koren, I."
 journal: "International Journal of Remote Sensing"

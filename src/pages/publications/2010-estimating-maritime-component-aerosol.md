@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Estimating the maritime component of aerosol optical depth and its dependency on surface wind speed using satellite data"
 authors: "Lehahn, Y., Koren, I., Boss, E., Ben-Ami, Y., & Altaratz, O."
 journal: "Atmospheric Chemistry and Physics"

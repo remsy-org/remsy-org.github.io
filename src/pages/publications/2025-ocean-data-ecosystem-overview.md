@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "An overview of the ocean data ecosystem"
 authors: "Bloch Haimson, M., Lehahn, Y., & Sagi, T."
 journal: "Ocean Science"

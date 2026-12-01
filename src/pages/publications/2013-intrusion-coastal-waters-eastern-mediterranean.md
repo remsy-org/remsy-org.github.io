@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Intrusion of coastal waters into the pelagic Eastern Mediterranean: in situ and satellite-based characterization"
 authors: "Efrati, S., Lehahn, Y., Rahav, E., Kress, N., Herut, B., Gertman, I., Goldman, R., Ozer, T., Lazar, M., & Heifetz, E."
 journal: "Biogeosciences"

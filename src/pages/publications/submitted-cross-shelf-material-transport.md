@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Cross-Shelf Material Transport by Boundary-Current Shedding of a Submesoscale Deep-Reaching Cyclone"
 authors: "Solodoch, A., Gildor, H., Toledo, Y., Barkan, R., Verma, V., Fadida, Y., & Lehahn, Y."
 journal: "Submitted"

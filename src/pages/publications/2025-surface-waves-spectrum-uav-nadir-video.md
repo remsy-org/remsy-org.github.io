@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Surface waves spectrum measurement from UAV nadir video"
 authors: "Solodoch, A., Toledo, Y., Grigorieva, V., & Lehahn, Y."
 journal: "IEEE Transactions on Geoscience and Remote Sensing"

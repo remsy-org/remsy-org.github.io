@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Species-specific sensitivity to PAHs reveals widespread biodiversity impact from the 2021 oil spill in the Eastern Mediterranean"
 authors: "Lapidot, O., Perlin, N., Biton, E., Khain, P., Levi, Y., Alpert, P., Ramon, D., Stern, N., Rilov, G., Guy-Haim, T., Lehahn, Y., Paris, C. B., & Berenshtein, I."
 journal: "Marine Pollution Bulletin"

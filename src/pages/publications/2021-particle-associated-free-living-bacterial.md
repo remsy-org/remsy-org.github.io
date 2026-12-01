@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Particle-associated and free-living bacterial communities in an oligotrophic sea are affected by different environmental and anthropogenic factors"
 authors: "Roth-Rosenberg, D., Haber, M., Goldford, J., Lalzar, M., Aharonovich, D., Al-Ashhab, A., Lehahn, Y., Krom, M. D., Segrè, D., Steindler, L., & Sher, D."
 journal: "Environmental Microbiology"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "The Promise and Pitfalls of Machine Learning in Ocean Remote Sensing"
 authors: "Gray, P. C., Boss, E., Prochaska, J. X., Kerner, H., Begouen Demeaux, C., & Lehahn, Y."
 journal: "Oceanography"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Effect of coarse marine aerosols on stratocumulus clouds"
 authors: "Lehahn, Y., Koren, I., Altaratz, O., & Kostinsky, A. B."
 journal: "Geophysical Research Letters"

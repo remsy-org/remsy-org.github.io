@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Coastal Eddies as Vectors for Connectivity During the Summer in the Levantine Sea"
 authors: "Fadida, Y., Ozer, T., Ben Ezra, T., Krom, M. D., Tsemel, A., Tsagaraki, T. M., Biton, E., Toledo, Y., & Lehahn, Y."
 journal: "Ocean Science"

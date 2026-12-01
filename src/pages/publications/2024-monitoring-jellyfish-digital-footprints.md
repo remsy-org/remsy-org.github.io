@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Monitoring jellyfish outbreaks along Israel's Mediterranean coast using digital footprints"
 authors: "Levy, T., Ghermandi, A., Lehahn, Y., Edelist, D., & Angel, D. L."
 journal: "Science of The Total Environment"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Shallow Convective Cloud Field Lifetime as a Key Factor for Evaluating Aerosol Effects"
 authors: "Dagan, G., Koren, I., Altaratz, O., & Lehahn, Y."
 journal: "iScience"

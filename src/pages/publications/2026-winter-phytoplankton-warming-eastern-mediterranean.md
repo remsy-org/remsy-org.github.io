@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Spatial Variability and Long-Term Trends in Winter Phytoplankton of the Warming Eastern Mediterranean Sea"
 authors: "Yuan, Z., Blachinsky, A., Reich, T., Lehahn, Y., Berman-Frank, I., Achterberg, E. P., & Browning, T. J."
 journal: "Global Biogeochemical Cycles"

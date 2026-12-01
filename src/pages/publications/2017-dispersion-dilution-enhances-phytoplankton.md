@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Dispersion/dilution enhances phytoplankton blooms in nutrient-limited waters"
 authors: "Lehahn, Y., Koren, I., Sharoni, S., d'Ovidio, F., Vardi, A., & Boss, E."
 journal: "Nature Communications"

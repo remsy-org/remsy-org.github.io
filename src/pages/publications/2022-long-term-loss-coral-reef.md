@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Long-term loss of coral reef in the Gulf of Aqaba estimated from historical aerial images"
 authors: "Topel, E., & Lehahn, Y."
 journal: "Remote Sensing"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Emergent patterns of patchiness differ between physical and planktonic properties in the ocean"
 authors: "Gray, P. C., Boss, E., Bourdin, G., Tara Pacific Consortium, Mission Microbiomes AtlantECO, & Lehahn, Y."
 journal: "Nature Communications"

@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Directional swimming patterns in jellyfish aggregations"
 authors: "Malul, D., Berman, H., Solodoch, A., Tal, O., Barak, N., Mizrahi, G., Berenshtein, I., Toledo, Y., Lotan, T., Sher, D., Shavit, U., & Lehahn, Y."
 journal: "Current Biology"

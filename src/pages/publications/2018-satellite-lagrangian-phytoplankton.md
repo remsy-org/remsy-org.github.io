@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "A satellite-based Lagrangian view on phytoplankton dynamics"
 authors: "Lehahn, Y., d'Ovidio, F., & Koren, I."
 journal: "Annual Review of Marine Science"

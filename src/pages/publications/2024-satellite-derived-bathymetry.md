@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Satellite derived bathymetry in support of maritime archaeological research - VENμS imagery of Caesarea Maritima as a case study"
 authors: "Diaz, G., Lehahn, Y., & Nantet, E."
 journal: "Remote Sensing"

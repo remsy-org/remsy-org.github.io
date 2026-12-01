@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Metagenomic analysis reveals unusually high incidence of proteorhodopsin genes in the ultraoligotrophic Eastern Mediterranean Sea"
 authors: "Dubinsky, V., Haber, M., Lehahn, Y., Saurav, K., Burgsdorf, I., Malik, A., Sher, D., Aharonovich, D., & Steindler, L."
 journal: "Environmental Microbiology"

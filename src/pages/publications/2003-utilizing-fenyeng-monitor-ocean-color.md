@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Utilizing FenYeng 1C (FY-1C) to monitor ocean color and water quality: A demonstration experiment in the Eastern Mediterranean"
 authors: "Blumberg, D. G., Lehahn, Y., & Yaacobi, Y. Z."
 journal: "International Journal of Remote Sensing"

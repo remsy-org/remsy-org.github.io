@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Infection of bloom-forming phytoplankton by aerosolized marine viruses"
 authors: "Sharoni, S., Trainic, M., Schatz, D., Lehahn, Y., Flores, J. M., Ben Dor, S., Rudich, Y., Koren, I., & Vardi, A."
 journal: "Proceedings of the National Academy of Sciences USA"

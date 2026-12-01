@@ -1,4 +1,5 @@
 ---
+layout: ../../layouts/PublicationLayout.astro
 title: "Decoupling physical from biological processes to assess the impact of viruses on a mesoscale algal bloom"
 authors: "Lehahn, Y., Koren, I., Schatz, D., Frada, M., Sheyn, U., Boss, E., Efrati, S., Rudich, Y., Bidle, K., & Vardi, A."
 journal: "Current Biology"
