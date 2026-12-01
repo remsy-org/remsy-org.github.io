@@ -183,6 +183,17 @@ status: ""            # "submitted" lists it under Submitted
 ---
 ```
 
+Lab members in `authors` are linked to their team pages automatically. A member matches as
+"Surname, first initial" taken from the `title:` of their page in `src/pages/team/`
+(`Prof. Yoav Lehahn` matches `Lehahn, Y.`). If someone has published under other names, for
+example after a name change, list them on their team page. The word cloud then counts them as
+one person, under the first name in the list:
+
+```markdown
+title: Maya Bloch
+bylines: ["Bloch Haimson, M."]
+```
+
 ### Adding Research/Project Pages
 
 Similar structure - create files in `src/pages/research/` or `src/pages/projects/`

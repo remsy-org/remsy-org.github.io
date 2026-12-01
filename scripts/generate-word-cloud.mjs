@@ -346,15 +346,9 @@ function parseAuthors(raw) {
   return authors;
 }
 
-// Manual overrides for authors whose publication byline doesn't match their
-// team-page name (name changes, nicknames, etc.). Extend as needed.
-const TEAM_NAME_ALIASES = {
-  "Maya Bloch": "Bloch Haimson, M.",
-};
-
-function teamMemberKey(title) {
+// The byline a team member's title implies: "Prof. Yoav Lehahn" -> "Lehahn, Y.".
+function titleByline(title) {
   const clean = title.replace(/^(Prof\.|Dr\.)\s+/i, "").trim();
-  if (TEAM_NAME_ALIASES[clean]) return TEAM_NAME_ALIASES[clean];
   const words = clean.split(/\s+/);
   const surname = words[words.length - 1];
   const initials = words
@@ -364,12 +358,27 @@ function teamMemberKey(title) {
   return `${surname}, ${initials}`;
 }
 
+// Every byline a team member publishes under. A team page lists names that don't
+// follow from its title (name changes, double surnames) in `bylines:`; the first
+// one is the name the cloud shows.
+function teamMemberBylines(member) {
+  const extra = Array.isArray(member.bylines) ? member.bylines.map(String) : [];
+  return [...new Set([...extra, titleByline(member.title)])];
+}
+
 function buildAuthorWords(pubs, teamMembers) {
+  // Count a team member's other bylines under the name the cloud shows for them.
+  const canonical = new Map();
+  for (const member of teamMembers) {
+    const [shown, ...others] = teamMemberBylines(member);
+    for (const byline of others) canonical.set(byline, shown);
+  }
+
   const counts = new Map();
   const byYear = new Map(); // author -> { year -> paper count }
   for (const pub of pubs) {
     const year = pubYear(pub);
-    for (const author of new Set(parseAuthors(pub.authors))) {
+    for (const author of new Set(parseAuthors(pub.authors).map((a) => canonical.get(a) || a))) {
       counts.set(author, (counts.get(author) || 0) + 1);
       if (year != null) {
         if (!byYear.has(author)) byYear.set(author, new Map());
@@ -379,7 +388,7 @@ function buildAuthorWords(pubs, teamMembers) {
     }
   }
 
-  const currentTeamKeys = new Set(teamMembers.map((t) => teamMemberKey(t.title)));
+  const currentTeamKeys = new Set(teamMembers.map((t) => teamMemberBylines(t)[0]));
 
   // Embeds every co-author, not just the ones with 2+ papers all-time — the
   // page applies the "2+ papers, or current team" cut itself, computed

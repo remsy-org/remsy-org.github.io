@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/MarkdownLayout.astro
 title: Maya Bloch
+bylines: ["Bloch Haimson, M."]
 position: PhD Student
 description: PhD Student
 role: phd-student

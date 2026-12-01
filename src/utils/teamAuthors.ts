@@ -1,12 +1,8 @@
 // Links lab members in a paper's author list to their team pages.
 // Author lists look like "Fadida, Y., Ozer, T., Ben Ezra, T., ... & Lehahn, Y.".
 
-/** Bylines that don't follow from the team-page name. Keep in step with TEAM_NAME_ALIASES in scripts/generate-word-cloud.mjs. */
-const BYLINE_SURNAMES: Record<string, string> = {
-  'Maya Bloch': 'Bloch Haimson',
-};
-
-interface TeamMember {
+// A name as it is matched in author lists: surname plus first initial.
+interface Byline {
   surname: string;
   initial: string;
   href: string;
@@ -17,18 +13,22 @@ export interface AuthorSegment {
   href?: string;
 }
 
-const teamPages = import.meta.glob('/src/pages/team/*.md', { eager: true }) as Record<string, { frontmatter: { title?: string } }>;
+type TeamFrontmatter = { title?: string; bylines?: string[] };
+const teamPages = import.meta.glob('/src/pages/team/*.md', { eager: true }) as Record<string, { frontmatter: TeamFrontmatter }>;
 
-const teamMembers: TeamMember[] = Object.entries(teamPages).flatMap(([path, page]) => {
+// Each team member matches under the name in their title ("Prof. Yoav Lehahn" -> Lehahn, Y.)
+// and under every name in their page's `bylines:` list ("Bloch Haimson, M."), for name changes.
+const teamMembers: Byline[] = Object.entries(teamPages).flatMap(([path, page]) => {
   const name = page.frontmatter.title?.replace(/^(Prof\.|Dr\.)\s+/i, '').trim();
   if (!name) return [];
   const words = name.split(/\s+/);
-  const slug = path.split('/').pop()!.replace(/\.md$/, '');
-  return [{
-    surname: BYLINE_SURNAMES[name] ?? words[words.length - 1],
-    initial: words[0][0].toUpperCase(),
-    href: `/team/${slug}/`,
-  }];
+  const href = `/team/${path.split('/').pop()!.replace(/\.md$/, '')}/`;
+  const bylines: Byline[] = [{ surname: words[words.length - 1], initial: words[0][0].toUpperCase(), href }];
+  for (const byline of page.frontmatter.bylines ?? []) {
+    const [surname, initials] = String(byline).split(/,\s*/);
+    if (surname && initials) bylines.push({ surname: surname.trim(), initial: initials.trim()[0].toUpperCase(), href });
+  }
+  return bylines;
 });
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
