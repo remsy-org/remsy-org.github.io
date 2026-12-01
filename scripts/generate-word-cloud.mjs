@@ -233,6 +233,8 @@ const CATEGORY_MAP = {
   interferometry: "Remote Sensing & AI Methods", value: "Ocean Physics & Atmosphere",
   "chl-a": "Biology, Ecology & Environment", nitrate: "Biology, Ecology & Environment", sst: "Ocean Physics & Atmosphere",
   quantile: "Remote Sensing & AI Methods", trend: "Ocean Physics & Atmosphere",
+  barrier: "Ocean Physics & Atmosphere", profile: "Ocean Physics & Atmosphere", cruise: "Ocean Physics & Atmosphere",
+  distinct: "Ocean Physics & Atmosphere", focusing: "Ocean Physics & Atmosphere",
 };
 const DEFAULT_CATEGORY = "Ocean Physics & Atmosphere";
 
