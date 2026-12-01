@@ -179,7 +179,7 @@ openAccess: true
 abstract: "..."
 keywords: ["keyword", "keyword"]
 featured: false
-status: ""            # "submitted" lists it under Submitted
+status: ""            # "submitted" keeps it off the publications list and home page
 ---
 ```
 
