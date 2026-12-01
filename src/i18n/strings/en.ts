@@ -49,7 +49,7 @@ export default {
     } as Record<string, string>,
   },
   publications: {
-    heading: 'Research Highlights',
+    heading: 'Latest Publications',
     fallback: 'View our recent publications and research outputs',
     viewAll: 'View All Publications',
     viewArticle: 'View Article',

@@ -4,6 +4,7 @@ title: "Coastal-to-offshore submesoscale horizontal stirring enhances wintertime
 authors: "Fadida, Y., Verma, V., Barkan, R., Biton, E., Solodoch, A., & Lehahn, Y."
 journal: "Ocean Science"
 year: "2026"
+date: "2026-02-02"
 doi: "https://doi.org/10.5194/os-22-329-2026"
 url: "https://os.copernicus.org/articles/22/329/2026/#section13"
 preprint: ""

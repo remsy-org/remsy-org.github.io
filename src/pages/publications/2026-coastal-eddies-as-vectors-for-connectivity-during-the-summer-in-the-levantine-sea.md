@@ -4,6 +4,7 @@ title: "Coastal Eddies as Vectors for Connectivity During the Summer in the Leva
 authors: "Fadida, Y., Ozer, T., Ben Ezra, T., Krom, M. D., Tsemel, A., Tsagaraki, T. M., Biton, E., Toledo, Y., & Lehahn, Y."
 journal: "Ocean Science"
 year: "2026"
+date: "2026-11-25"
 doi: "https://doi.org/10.5194/os-22-3835-2026"
 url: "https://os.copernicus.org/articles/22/3835/2026/"
 preprint: "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1507/"

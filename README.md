@@ -171,6 +171,7 @@ title: "Paper Title"
 authors: "Last, F., Last, F., & Lehahn, Y."
 journal: "Journal Name"
 year: "2026"
+date: "2026-11-25"    # publication date; the home page shows the 3 newest papers
 doi: "https://doi.org/10.xxxx/xxxxx"
 url: "https://publisher.example/article"
 preprint: ""

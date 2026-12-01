@@ -5,6 +5,7 @@ import { getHeroSlides } from '../utils/heroMedia';
 import { getContent } from '../i18n/content';
 import { getStrings, type Locale } from '../i18n';
 import { localizeMember } from '../utils/team';
+import { latestPublished } from '../utils/publications';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.vue';
 import HeroSection from '../components/HeroSection.vue';
@@ -21,10 +22,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = getStrings(locale);
 
-// Get content from MD files
+// The three newest published papers, from the publication files
 const publicationFiles = import.meta.glob('../pages/publications/*.md', { eager: true });
-const featuredPublications = Object.values(publicationFiles)
-  .filter(file => file.frontmatter?.featured === true)
+const latestPublications = latestPublished(Object.values(publicationFiles), 3)
   .map(file => ({
     title: file.frontmatter.title,
     authors: file.frontmatter.authors,
@@ -39,8 +39,7 @@ const featuredPublications = Object.values(publicationFiles)
     abstract: file.frontmatter.abstract,
     keywords: file.frontmatter.keywords,
     featured: file.frontmatter.featured
-  }))
-  .sort((a, b) => b.year - a.year);
+  }));
 
 // Get team members from MD files
 const teamFiles = import.meta.glob('../pages/team/*.md', { eager: true });
@@ -91,7 +90,7 @@ const heroSlides = await getHeroSlides(locale);
     <HeroSection client:visible heroData={heroData} slides={heroSlides} locale={locale} />
     <ResearchSection client:visible content={researchContent} locale={locale} />
     <TeamSection client:visible teamData={{ principals, phdStudents, mscStudents }} locale={locale} />
-    <PublicationsSection client:visible featuredPublications={featuredPublications} locale={locale} />
+    <PublicationsSection client:visible latestPublications={latestPublications} locale={locale} />
     <ContactSection client:visible contactData={contactData} locale={locale} />
   </main>
   <Footer locale={locale} />

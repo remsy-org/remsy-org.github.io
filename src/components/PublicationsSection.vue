@@ -8,10 +8,10 @@
       </div>
       
       <div class="max-w-5xl mx-auto">
-        <!-- Featured Publications -->
-        <FeaturedPublications v-if="featuredPublications.length > 0" :featuredPublications="featuredPublications" :locale="locale" />
+        <!-- Latest publications -->
+        <FeaturedPublications v-if="latestPublications.length > 0" :featuredPublications="latestPublications" :locale="locale" />
         
-        <!-- Fallback if no featured publications -->
+        <!-- Fallback if there are no publications -->
         <p v-else class="text-center text-gray-600 mb-8 text-body">
           {{ t.publications.fallback }}
         </p>
@@ -54,7 +54,7 @@ interface Publication {
 
 // Accept publications as a prop from the parent Astro component
 const props = withDefaults(defineProps<{
-  featuredPublications?: Publication[];
+  latestPublications?: Publication[];
   locale?: Locale;
 }>(), {
   locale: defaultLocale,
@@ -63,7 +63,7 @@ const props = withDefaults(defineProps<{
 const t = computed(() => getStrings(props.locale));
 
 // Use default empty array if not provided
-const featuredPublications = props.featuredPublications || [];
+const latestPublications = props.latestPublications || [];
 </script>
 
 <style scoped>

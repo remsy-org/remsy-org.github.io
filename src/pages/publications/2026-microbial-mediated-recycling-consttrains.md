@@ -4,6 +4,7 @@ title: "Microbial-mediated recycling constrains the contribution of primary prod
 authors: "Bar, T., Alkalay, R., Soukhanov, M., Belkin, N., Lehahn, Y., Weinstein, Y., Katz, T., Herut, B., Rahav, E., & Berman-Frank, I."
 journal: "Limnol Oceanogr"
 year: "2026"
+date: "2026-01-09"
 doi: "https://doi.org/10.1002/lno.70309"
 url: "https://aslopubs.onlinelibrary.wiley.com/doi/full/10.1002/lno.70309"
 preprint: ""

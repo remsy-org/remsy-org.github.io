@@ -24,6 +24,24 @@ export function doiLink(doi: string): string {
   return `https://doi.org/${bareDoi(doi)}`;
 }
 
+interface PublicationFrontmatter {
+  year?: string | number;
+  date?: string;
+  status?: string;
+}
+
+/**
+ * The newest published papers first: by `date` ("2026-11-25") where a paper has one, otherwise
+ * by year. Within a year, dated papers come before undated ones. Submitted papers are left out.
+ */
+export function latestPublished<T extends { frontmatter: PublicationFrontmatter }>(papers: T[], count = Infinity): T[] {
+  const sortKey = (fm: PublicationFrontmatter) => String(fm.date || fm.year || '');
+  return papers
+    .filter((paper) => paper.frontmatter.status !== 'submitted')
+    .sort((a, b) => sortKey(b.frontmatter).localeCompare(sortKey(a.frontmatter)))
+    .slice(0, count);
+}
+
 export async function getFeaturedPublications(): Promise<Publication[]> {
   const publicationFiles = import.meta.glob('/src/pages/publications/*.md');
   const publications: Publication[] = [];

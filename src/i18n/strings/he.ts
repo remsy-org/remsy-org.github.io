@@ -48,7 +48,7 @@ const he: typeof en = {
     },
   },
   publications: {
-    heading: 'מחקרים נבחרים',
+    heading: 'פרסומים אחרונים',
     fallback: 'הפרסומים והתוצרים המחקריים האחרונים שלנו',
     viewAll: 'לכל הפרסומים',
     viewArticle: 'למאמר',

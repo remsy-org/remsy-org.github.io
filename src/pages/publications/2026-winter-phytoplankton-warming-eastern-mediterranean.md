@@ -4,6 +4,7 @@ title: "Spatial Variability and Long-Term Trends in Winter Phytoplankton of the 
 authors: "Yuan, Z., Blachinsky, A., Reich, T., Lehahn, Y., Berman-Frank, I., Achterberg, E. P., & Browning, T. J."
 journal: "Global Biogeochemical Cycles"
 year: "2026"
+date: "2026-09-30"
 doi: "https://doi.org/10.1029/2026GB009273"
 url: "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026GB009273"
 preprint: ""
