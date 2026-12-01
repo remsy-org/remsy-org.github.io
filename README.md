@@ -58,10 +58,6 @@ marine-sensing-lab/
 │   │   ├── team/
 │   │   │   ├── sarah-mitchell.md
 │   │   │   └── james-chen.md
-│   │   ├── research/
-│   │   │   └── ocean-color.md
-│   │   ├── projects/
-│   │   │   └── plastic-detection.md
 │   │   ├── publications/
 │   │   │   └── index.md
 │   │   └── resources/
