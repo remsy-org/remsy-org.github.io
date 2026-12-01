@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.vue';
 import Footer from '../../components/Footer.vue';
+import { bareDoi, doiLink } from '../../utils/publications';
 
 // Get all publication markdown files
 const publicationModules = import.meta.glob('./*.md', { eager: true });
@@ -104,8 +105,8 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
                     </a>
                   )}
                   {pub.frontmatter.doi && (
-                    <a href={`https://doi.org/${pub.frontmatter.doi}`} target="_blank" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                      DOI: {pub.frontmatter.doi}
+                    <a href={doiLink(pub.frontmatter.doi)} target="_blank" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                      DOI: {bareDoi(pub.frontmatter.doi)}
                     </a>
                   )}
                   {pub.frontmatter.url && (
@@ -195,7 +196,7 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
                     </a>
                   )}
                   {pub.frontmatter.doi && (
-                    <a href={`https://doi.org/${pub.frontmatter.doi}`} target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                    <a href={doiLink(pub.frontmatter.doi)} target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
                       DOI
                     </a>
                   )}

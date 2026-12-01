@@ -4,14 +4,14 @@
 import Layout from './Layout.astro';
 import Navigation from '../components/Navigation.vue';
 import Footer from '../components/Footer.vue';
+import { bareDoi, doiLink } from '../utils/publications';
 
 const { frontmatter } = Astro.props;
 const { title, authors, journal, volume, pages, year, abstract, keywords, preprint, openAccess, status } = frontmatter;
 const submitted = status === 'submitted';
 
-// The doi field holds either a bare DOI ("10.1029/...") or a full https://doi.org/ link.
-const doi = frontmatter.doi ? String(frontmatter.doi).replace(/^https?:\/\/(dx\.)?doi\.org\//, '') : '';
-const doiUrl = doi ? `https://doi.org/${doi}` : '';
+const doi = frontmatter.doi ? bareDoi(String(frontmatter.doi)) : '';
+const doiUrl = doi ? doiLink(doi) : '';
 // No separate article link: Astro replaces frontmatter.url with this page's own address
 // when it hands frontmatter to a layout, and the DOI already leads to the publisher.
 

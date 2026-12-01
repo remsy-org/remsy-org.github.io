@@ -14,6 +14,16 @@ export interface Publication {
   featured?: boolean;
 }
 
+/** A paper's DOI without a link prefix; the doi field holds either "10.1029/..." or "https://doi.org/10.1029/...". */
+export function bareDoi(doi: string): string {
+  return doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+}
+
+/** The https://doi.org/ link for a paper's doi field, whichever form it is written in. */
+export function doiLink(doi: string): string {
+  return `https://doi.org/${bareDoi(doi)}`;
+}
+
 export async function getFeaturedPublications(): Promise<Publication[]> {
   const publicationFiles = import.meta.glob('/src/pages/publications/*.md');
   const publications: Publication[] = [];
