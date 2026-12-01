@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.vue';
 import Footer from '../../components/Footer.vue';
 import { bareDoi, doiLink } from '../../utils/publications';
+import AuthorList from '../../components/AuthorList.astro';
 
 // Get all publication markdown files
 const publicationModules = import.meta.glob('./*.md', { eager: true });
@@ -82,7 +83,7 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
                   </a>
                 </h3>
                 <p class="text-gray-700 mb-3 text-body">
-                  {pub.frontmatter.authors}
+                  <AuthorList authors={pub.frontmatter.authors} />
                 </p>
                 <p class="text-gray-600 text-sm mb-2 text-body">
                   <em>{pub.frontmatter.journal}</em>
@@ -143,7 +144,7 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
                   </a>
                 </h3>
                 <p class="text-gray-700 mb-2 text-body">
-                  {pub.frontmatter.authors}
+                  <AuthorList authors={pub.frontmatter.authors} />
                 </p>
                 <p class="text-gray-600 text-sm mb-3 italic text-body">
                   <span class="font-medium text-orange-600">Submitted</span>
@@ -178,7 +179,7 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
                   </a>
                 </h3>
                 <p class="text-gray-700 mb-2 text-body">
-                  {pub.frontmatter.authors}
+                  <AuthorList authors={pub.frontmatter.authors} />
                 </p>
                 <p class="text-gray-600 text-sm mb-3 italic text-body">
                   {pub.frontmatter.journal}

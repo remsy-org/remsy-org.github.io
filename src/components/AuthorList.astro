@@ -1,0 +1,13 @@
+---
+// A paper's author list, with lab members linked to their team pages.
+import { linkTeamAuthors } from '../utils/teamAuthors';
+
+const { authors } = Astro.props as { authors: string };
+const segments = linkTeamAuthors(authors);
+---
+
+{segments.map((segment) =>
+  segment.href
+    ? <a href={segment.href} class="text-blue-600 hover:text-blue-800 hover:underline">{segment.text}</a>
+    : segment.text
+)}
