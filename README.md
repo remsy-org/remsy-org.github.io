@@ -58,6 +58,8 @@ marine-sensing-lab/
 │   │   ├── team/
 │   │   │   ├── sarah-mitchell.md
 │   │   │   └── james-chen.md
+│   │   ├── research/
+│   │   │   └── [topic].astro   # One page per area in src/content/research.md
 │   │   ├── publications/
 │   │   │   └── index.md
 │   │   └── resources/

@@ -4,6 +4,7 @@ title: Guy Nahum
 position: M.Sc. Student
 description: M.Sc. Student
 role: msc-student
+research_topics: [plankton]
 research: Numerical modelling of plankton interactions
 advisor: 
 email: guynahum12@gmail.com

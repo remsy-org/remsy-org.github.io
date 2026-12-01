@@ -4,6 +4,7 @@ title: Yotam Fadida
 position: PhD Student
 description: PhD Student
 role: phd-student
+research_topics: [circulation]
 research: Circulation and ecology of the Eastern Mediterranean Sea
 advisor: Jointly supervised with Dr. Eli Biton
 email: yotam@ocean.org.il

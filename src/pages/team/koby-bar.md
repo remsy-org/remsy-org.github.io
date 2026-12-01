@@ -4,6 +4,7 @@ title: Koby Bar
 position: PhD Student
 description: PhD Student
 role: phd-student
+research_topics: [data]
 research: Data driven ocean research
 advisor: Jointly supervised with Prof. Tomer Sagi
 email: barkoby@gmail.com

@@ -5,6 +5,7 @@ bylines: ["Bloch Haimson, M."]
 position: PhD Student
 description: PhD Student
 role: phd-student
+research_topics: [plankton]
 research: Plankton patchiness
 email: maya.bloch@gmail.com
 photo: /images/team/maya-bloch.jpg

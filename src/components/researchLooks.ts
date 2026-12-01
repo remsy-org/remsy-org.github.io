@@ -1,0 +1,179 @@
+// Icon and colors of each research area, shared by the home page cards
+// (ResearchSection.vue) and the research topic pages (ResearchIcon.vue).
+import { h } from 'vue';
+
+const WaveIcon = {
+  render() {
+    return h('svg', { fill: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M17 8C17 8 15.5 10 12 10S7 8 7 8C4.5 8 2 10.5 2 13S4.5 18 7 18C7 18 8.5 16 12 16S17 18 17 18C19.5 18 22 15.5 22 13S19.5 8 17 8Z' })
+    ]);
+  }
+};
+
+const SatelliteIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M7 4v8l-4 4 4 4v-4h10v4l4-4-4-4V4l-5 3-5-3z' })
+    ]);
+  }
+};
+
+const ChartIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' })
+    ]);
+  }
+};
+
+const GlobeIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z' })
+    ]);
+  }
+};
+
+const BeakerIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' })
+    ]);
+  }
+};
+
+const DatabaseIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4' })
+    ]);
+  }
+};
+
+const JellyfishIcon = {
+  render() {
+    return h('svg', { fill: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', { d: 'M12 2C8 2 5 5 5 9c0 1.5.5 2.8 1.3 3.9L6 16c-.1.6.2 1.1.7 1.4l1.5 2.8c.2.4.6.8 1.1.8s.9-.4 1.1-.8l.6-1.2.6 1.2c.2.4.6.8 1.1.8s.9-.4 1.1-.8l.6-1.2.6 1.2c.2.4.6.8 1.1.8s.9-.4 1.1-.8l1.5-2.8c.5-.3.8-.8.7-1.4l-.3-3.1C18.5 11.8 19 10.5 19 9c0-4-3-7-7-7zm0 2c2.8 0 5 2.2 5 5s-2.2 5-5 5-5-2.2-5-5 2.2-5 5-5zm-2 3c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1zm4 0c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1z' })
+    ]);
+  }
+};
+
+const PhytoplanktonIcon = {
+  render() {
+    return h('svg', { fill: 'currentColor', viewBox: '0 0 24 24' }, [
+      // Central cell
+      h('circle', { cx: '12', cy: '12', r: '3', fill: 'currentColor', opacity: '0.8' }),
+      // Radiating flagella/appendages
+      h('path', { d: 'M12 5v4M12 15v4M19 12h-4M9 12H5', stroke: 'currentColor', strokeWidth: '1.5', fill: 'none' }),
+      // Diagonal appendages
+      h('path', { d: 'M16.5 7.5L14 10M10 14l-2.5 2.5M16.5 16.5L14 14M10 10L7.5 7.5', stroke: 'currentColor', strokeWidth: '1.5', fill: 'none' }),
+      // Small circular organelles
+      h('circle', { cx: '8', cy: '8', r: '1.5', fill: 'currentColor', opacity: '0.6' }),
+      h('circle', { cx: '16', cy: '8', r: '1.5', fill: 'currentColor', opacity: '0.6' }),
+      h('circle', { cx: '8', cy: '16', r: '1.5', fill: 'currentColor', opacity: '0.6' }),
+      h('circle', { cx: '16', cy: '16', r: '1.5', fill: 'currentColor', opacity: '0.6' })
+    ]);
+  }
+};
+
+const LakeKinneretIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      // Waves similar to SeaSurfaceLayerIcon style
+      h('path', { 
+        d: 'M3 12C4.5 11 5.5 11 7 12S9.5 13 11 12S13.5 11 15 12S17.5 13 19 12S20.5 11 22 12',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      }),
+      h('path', { 
+        d: 'M3 17C4.5 16 5.5 16 7 17S9.5 18 11 17S13.5 16 15 17S17.5 18 19 17S20.5 16 22 17',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      }),
+      // Circle representing contained water body (lake)
+      h('circle', {
+        cx: '12',
+        cy: '8',
+        r: '3',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      })
+    ]);
+  }
+};
+
+const SeaSurfaceLayerIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '1.5', viewBox: '0 0 24 24' }, [
+      // Water surface with microlayer
+      h('path', { 
+        d: 'M3 8C4.5 7 5.5 7 7 8S9.5 9 11 8S13.5 7 15 8S17.5 9 19 8S20.5 7 22 8',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      }),
+      // Thin microlayer line above surface
+      h('path', { 
+        d: 'M3 6C4.5 5.5 5.5 5.5 7 6S9.5 6.5 11 6S13.5 5.5 15 6S17.5 6.5 19 6S20.5 5.5 22 6',
+        strokeWidth: '2',
+        opacity: '0.8',
+        strokeLinecap: 'round'
+      }),
+      // Subsurface water
+      h('path', { 
+        d: 'M3 11C4.5 10 5.5 10 7 11S9.5 12 11 11S13.5 10 15 11S17.5 12 19 11S20.5 10 22 11',
+        opacity: '0.4',
+        strokeLinecap: 'round'
+      }),
+      h('path', { 
+        d: 'M3 14C4.5 13 5.5 13 7 14S9.5 15 11 14S13.5 13 15 14S17.5 15 19 14S20.5 13 22 14',
+        opacity: '0.3',
+        strokeLinecap: 'round'
+      }),
+      // Particles/molecules in microlayer
+      h('circle', { cx: '6', cy: '5.5', r: '0.5', fill: 'currentColor' }),
+      h('circle', { cx: '10', cy: '5.8', r: '0.5', fill: 'currentColor' }),
+      h('circle', { cx: '14', cy: '5.3', r: '0.5', fill: 'currentColor' }),
+      h('circle', { cx: '18', cy: '5.7', r: '0.5', fill: 'currentColor' }),
+      // Air-sea interface indication
+      h('path', { 
+        d: 'M8 4L8 3M12 4L12 3M16 4L16 3',
+        strokeWidth: '1',
+        opacity: '0.5',
+        strokeLinecap: 'round'
+      })
+    ]);
+  }
+};
+
+const OceanCirculationIcon = {
+  render() {
+    return h('svg', { fill: 'none', stroke: 'currentColor', strokeWidth: '2', viewBox: '0 0 24 24' }, [
+      // Refresh icon style
+      h('path', { 
+        d: 'M1 4v6h6M23 20v-6h-6',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      }),
+      h('path', { 
+        d: 'M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15',
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round'
+      })
+    ]);
+  }
+};
+
+// Icon and colors of each research area, by its id in src/content/research.md
+export const looks: Record<string, { icon: object; gradient: string }> = {
+  plankton: { icon: PhytoplanktonIcon, gradient: 'from-blue-500 to-cyan-500' },
+  jellyfish: { icon: JellyfishIcon, gradient: 'from-orange-500 to-red-500' },
+  circulation: { icon: OceanCirculationIcon, gradient: 'from-purple-500 to-indigo-500' },
+  data: { icon: DatabaseIcon, gradient: 'from-green-500 to-teal-500' },
+  sml: { icon: SeaSurfaceLayerIcon, gradient: 'from-pink-500 to-rose-500' },
+  inland: { icon: LakeKinneretIcon, gradient: 'from-gray-600 to-gray-800' },
+};
+export const defaultLook = { icon: GlobeIcon, gradient: 'from-blue-500 to-cyan-500' };
+
+export function lookOf(id: string) {
+  return looks[id] ?? defaultLook;
+}

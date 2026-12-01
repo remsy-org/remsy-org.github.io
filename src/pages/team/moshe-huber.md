@@ -4,6 +4,7 @@ title: Moshe Huber
 position: M.Sc. Student
 description: M.Sc. Student
 role: msc-student
+research_topics: [sml]
 research: Stereoscopic imaging og sea surface waves
 advisor: Jointly supervised with Dr. Aviv Solodoch
 email: moshehuber@gmail.com

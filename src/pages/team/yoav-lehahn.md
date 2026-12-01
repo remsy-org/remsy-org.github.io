@@ -4,6 +4,7 @@ title: Prof. Yoav Lehahn
 position: Principal Investigator
 description: Principal Investigator
 role: principal-investigator
+research_topics: [plankton, jellyfish, circulation, data, sml, inland]
 order: 1
 research: 
 email: ylehahn@univ.haifa.ac.il

@@ -4,6 +4,7 @@ title: Timna Some
 position: M.Sc. Student
 description: M.Sc. Student
 role: msc-student
+research_topics: [data]
 research: Data-driven research of marine systems
 advisor: 
 email: timna98@gmail.com
