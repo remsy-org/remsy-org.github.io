@@ -4,7 +4,7 @@ title: Omri Lapidot
 position: PhD Student
 description: PhD Student
 role: phd-student
-research_topics: [circulation]
+research_topics: [circulation, jellyfish]
 research: Marine pollution
 advisor: Jointly supervised with Dr. Igal Berenshtein
 email: lapidot4@gmail.com
