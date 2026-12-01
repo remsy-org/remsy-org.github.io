@@ -8,14 +8,14 @@
       </div>
       
       <div class="max-w-5xl mx-auto">
-        <!-- Latest publications -->
-        <FeaturedPublications v-if="latestPublications.length > 0" :featuredPublications="latestPublications" :locale="locale" />
-        
-        <!-- Fallback if there are no publications -->
+        <!-- Latest publications, rendered by the page (PublicationItem) -->
+        <div v-if="$slots.default" class="space-y-6">
+          <slot />
+        </div>
         <p v-else class="text-center text-gray-600 mb-8 text-body">
           {{ t.publications.fallback }}
         </p>
-        
+
         <!-- View All Publications Link -->
         <div class="text-center mt-12">
           <a href="/publications" class="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors heading-small text-lg">
@@ -33,37 +33,16 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import FeaturedPublications from './FeaturedPublications.vue';
 import { defaultLocale, getStrings, type Locale } from '../i18n';
 
-interface Publication {
-  title: string;
-  authors: string;
-  journal: string;
-  volume?: string;
-  pages?: string;
-  year: number;
-  doi?: string;
-  url?: string;
-  pdf?: boolean;
-  openAccess?: boolean;
-  abstract?: string;
-  keywords?: string[];
-  featured?: boolean;
-}
-
-// Accept publications as a prop from the parent Astro component
+// The papers themselves come in through the default slot.
 const props = withDefaults(defineProps<{
-  latestPublications?: Publication[];
   locale?: Locale;
 }>(), {
   locale: defaultLocale,
 });
 
 const t = computed(() => getStrings(props.locale));
-
-// Use default empty array if not provided
-const latestPublications = props.latestPublications || [];
 </script>
 
 <style scoped>

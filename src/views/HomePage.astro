@@ -12,6 +12,7 @@ import HeroSection from '../components/HeroSection.vue';
 import ResearchSection, { type ResearchArea } from '../components/ResearchSection.vue';
 import TeamSection from '../components/TeamSection.vue';
 import PublicationsSection from '../components/PublicationsSection.vue';
+import PublicationItem from '../components/PublicationItem.astro';
 import ContactSection from '../components/ContactSection.vue';
 import Footer from '../components/Footer.vue';
 
@@ -24,22 +25,13 @@ const t = getStrings(locale);
 
 // The three newest published papers, from the publication files
 const publicationFiles = import.meta.glob('../pages/publications/*.md', { eager: true });
-const latestPublications = latestPublished(Object.values(publicationFiles), 3)
-  .map(file => ({
-    title: file.frontmatter.title,
-    authors: file.frontmatter.authors,
-    journal: file.frontmatter.journal,
-    volume: file.frontmatter.volume,
-    pages: file.frontmatter.pages,
-    year: file.frontmatter.year,
-    doi: file.frontmatter.doi,
-    url: file.frontmatter.url,
-    pdf: file.frontmatter.pdf,
-    openAccess: file.frontmatter.openAccess,
-    abstract: file.frontmatter.abstract,
-    keywords: file.frontmatter.keywords,
-    featured: file.frontmatter.featured
-  }));
+const latestPublications = latestPublished(
+  Object.entries(publicationFiles).map(([filepath, file]) => ({
+    frontmatter: file.frontmatter,
+    href: filepath.replace('../pages', '').replace('.md', ''),
+  })),
+  3,
+);
 
 // Get team members from MD files
 const teamFiles = import.meta.glob('../pages/team/*.md', { eager: true });
@@ -90,7 +82,9 @@ const heroSlides = await getHeroSlides(locale);
     <HeroSection client:visible heroData={heroData} slides={heroSlides} locale={locale} />
     <ResearchSection client:visible content={researchContent} locale={locale} />
     <TeamSection client:visible teamData={{ principals, phdStudents, mscStudents }} locale={locale} />
-    <PublicationsSection client:visible latestPublications={latestPublications} locale={locale} />
+    <PublicationsSection locale={locale}>
+      {latestPublications.map((pub) => <PublicationItem paper={pub.frontmatter} href={pub.href} />)}
+    </PublicationsSection>
     <ContactSection client:visible contactData={contactData} locale={locale} />
   </main>
   <Footer locale={locale} />

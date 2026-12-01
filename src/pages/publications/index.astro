@@ -4,6 +4,7 @@ import Navigation from '../../components/Navigation.vue';
 import Footer from '../../components/Footer.vue';
 import { bareDoi, doiLink } from '../../utils/publications';
 import AuthorList from '../../components/AuthorList.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
 
 // Get all publication markdown files
 const publicationModules = import.meta.glob('./*.md', { eager: true });
@@ -131,50 +132,7 @@ const openAccessCount = publications.filter(pub => pub.frontmatter.openAccess).l
           
           <div class="space-y-6 max-w-5xl mx-auto">
             {publicationsByYear[year].map((pub) => (
-              <article class="border-l-2 border-gray-200 pl-6 hover:border-blue-400 transition-colors">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2 heading-card">
-                  <a href={pub.url} class="hover:text-blue-600 transition-colors">
-                    {pub.frontmatter.title}
-                  </a>
-                </h3>
-                <p class="text-gray-700 mb-2 text-body">
-                  <AuthorList authors={pub.frontmatter.authors} />
-                </p>
-                <p class="text-gray-600 text-sm mb-3 italic text-body">
-                  {pub.frontmatter.journal}
-                  {pub.frontmatter.volume && `, ${pub.frontmatter.volume}`}
-                  {pub.frontmatter.issue && `(${pub.frontmatter.issue})`}
-                  {pub.frontmatter.pages && `, ${pub.frontmatter.pages}`}
-                </p>
-                <div class="flex flex-wrap gap-3 text-sm">
-                  {pub.frontmatter.pdf && (
-                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                      </svg>
-                      PDF
-                    </a>
-                  )}
-                  {pub.frontmatter.doi && (
-                    <a href={doiLink(pub.frontmatter.doi)} target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
-                      DOI
-                    </a>
-                  )}
-                  {pub.frontmatter.url && (
-                    <a href={pub.frontmatter.url} target="_blank" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                      URL: {pub.frontmatter.url}
-                    </a>
-                  )}
-                  {pub.frontmatter.openAccess && (
-                    <span class="text-green-600 font-medium">Open Access</span>
-                  )}
-                  {pub.frontmatter.citations > 0 && (
-                    <span class="text-gray-500">
-                      Cited by {pub.frontmatter.citations}
-                    </span>
-                  )}
-                </div>
-              </article>
+              <PublicationItem paper={pub.frontmatter} href={pub.url} />
             ))}
           </div>
         </section>
