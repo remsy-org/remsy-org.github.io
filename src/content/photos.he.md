@@ -6,6 +6,6 @@ captions:
   01-48hrs-field-campaign.jpg: "הפלגת מחקר של 48 שעות"
   02-water-sampling.jpg: "הפלגת דיגום של שכבת המיקרו של פני הים"
   03-water-sampling.jpg: "הפלגת דיגום של שכבת המיקרו של פני הים"
-  04-phytoplankton.png: "מיפוי כתם פיטופלנקטון"
+  04-phytoplankton.png: "כתם פלנקטון בצפון האוקיינוס השקט"
   06-jellyfish.jpg: "להקת מדוזות · צילום: ח. נתיב"
 ---

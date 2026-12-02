@@ -17,8 +17,13 @@ captions:
   01-48hrs-field-campaign.jpg: "48-hour field campaign"
   02-water-sampling.jpg: "SML sampling cruise"
   03-water-sampling.jpg: "SML sampling cruise"
-  04-phytoplankton.png: "Mapping a phytoplankton patch"
+  04-phytoplankton.png: "A North Pacific plankton patch"
   06-jellyfish.jpg: "Jellyfish swarm · Photo: H. Nativ"
+
+# Optional: a page the caption links to, e.g. the paper a figure comes from
+# (a page on this site, like /publications/<file name without .md>, or a full https:// link).
+links:
+  04-phytoplankton.png: "/publications/2017-dispersion-dilution-enhances-phytoplankton"
 
 # Optional: which part of the photo to keep when it's cropped to fit the screen
 # (useful for portrait photos). "center 30%" keeps the area 30% from the top;
