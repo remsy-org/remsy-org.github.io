@@ -151,21 +151,34 @@ const staff = teamMembers.filter(member =>
         </section>
       )}
 
-      <!-- Alumni (src/content/alumni.md); each links to their entry, with their publications -->
+      <!-- Alumni (src/content/alumni.md): the student cards, in slate instead of indigo.
+           Each links to their entry on the alumni page, with their publications. -->
       {alumni.length > 0 && (
-        <section class="max-w-5xl mx-auto">
-          <h2 class="text-2xl font-bold text-gray-900 mb-6 heading-subsection">{t.team.alumni}</h2>
-          <!-- Names and positions are in English -->
-          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" lang="en" dir="ltr">
+        <section class="mb-16">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 max-w-5xl mx-auto heading-subsection">{t.team.alumni}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {alumni.map((person) => (
-              <li>
-                <a href={alumnusHref(person)} class="block rounded-lg bg-gray-50 px-4 py-3 hover:bg-gray-100 transition-colors group">
-                  <span class="block font-semibold text-gray-900 group-hover:text-blue-600">{person.name}</span>
-                  <span class="block text-sm text-gray-500">{person.position}</span>
-                </a>
-              </li>
+              <a href={alumnusHref(person)} class="block group">
+                <div class="bg-gradient-to-br from-slate-50 to-gray-100 rounded-xl p-6 hover:shadow-md transition-all duration-300" style="border-top: 3px solid #94a3b8;">
+                  <div class="flex items-center space-x-4">
+                    <div class="w-24 h-24 shrink-0 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center text-white font-bold">
+                      {person.name.replace(/^(Prof\.|Dr\.)\s+/i, '').split(/\s+/).map((word) => word[0]).join('')}
+                    </div>
+                    <!-- Names and positions are in English -->
+                    <div class="flex-1" lang="en" dir="auto">
+                      <h3 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors" style="font-family: var(--font-heading); font-weight: 600; letter-spacing: 0.3px;">
+                        {person.name}
+                      </h3>
+                      <p class="text-slate-600 text-sm font-medium">{person.position}</p>
+                      {person.advisor && (
+                        <p class="text-gray-500 text-xs mt-1">{person.advisor}</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </a>
             ))}
-          </ul>
+          </div>
         </section>
       )}
     </div>
