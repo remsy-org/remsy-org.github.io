@@ -5,6 +5,8 @@ tagline: "A bird's eye view on processes and patterns in the marine environment"
 
 # Background slideshow (also shown on the /gallery page)
 # Every image and video in src/assets/hero/ is shown, in filename order (prefix with 01-, 02-, ...).
+# Photos for the gallery only (not the slideshow) go in src/assets/gallery/; the gallery
+# shows both folders together in filename order. These captions cover both folders.
 # Videos: short (under ~20 s), silent .mp4 files, ideally under ~5 MB. Convert GIFs to .mp4.
 #   A video plays to its end in the slideshow. To choose its still frame, add an image
 #   with the same name (clip.mp4 + clip.jpg); otherwise its first frame is used.

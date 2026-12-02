@@ -7,7 +7,7 @@ intro: "We integrate in-situ data with remote-sensing observations from satellit
 #
 # Each area's page also uses these optional fields:
 #   overview: the page's opening text; separate paragraphs with a blank line.
-#   photos:   file names from src/assets/hero/ (the gallery), shown as a strip.
+#   photos:   file names from src/assets/hero/ or src/assets/gallery/, shown as a strip.
 # Papers and team members appear on an area's page when their file lists the
 # area's id in `research_topics:`.
 areas:

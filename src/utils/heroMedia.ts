@@ -3,10 +3,12 @@ import type { ImageMetadata } from 'astro';
 import { defaultLocale, locales, type Locale } from '../i18n';
 import { getContent } from '../i18n/content';
 
-// The curated media set: every image and video in src/assets/hero/, in filename order.
+// The curated media set, in filename order:
+//   src/assets/hero/     shown in the homepage hero slideshow and on the /gallery page
+//   src/assets/gallery/  shown on the /gallery page only (never in the hero)
+// Either folder's photos can also be used on research topic pages (photos: in research.md).
 // Captions and crop focus come from src/content/hero.md (keyed by filename);
 // translated captions come from hero.<locale>.md, falling back to English.
-// Used by the homepage hero slideshow and the /gallery page.
 //
 // Videos (.mp4/.webm) are used as-is, so they should be short, silent and compressed.
 // An image with the same name as a video (e.g. clip.mp4 + clip.jpg) is used as that
@@ -14,20 +16,26 @@ import { getContent } from '../i18n/content';
 // first frame is used.
 
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/hero/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  [
+    '../assets/hero/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+    '../assets/gallery/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
+  ],
   { eager: true }
 );
 
 const videoFiles = import.meta.glob<string>(
-  '../assets/hero/*.{mp4,webm,MP4,WEBM}',
+  ['../assets/hero/*.{mp4,webm,MP4,WEBM}', '../assets/gallery/*.{mp4,webm,MP4,WEBM}'],
   { eager: true, query: '?url', import: 'default' }
 );
 
 // Only listed so they can be pointed out: GIFs should be converted to MP4.
-const unsupportedFiles = import.meta.glob('../assets/hero/*.{gif,GIF,mov,MOV}', {
-  query: '?url',
-  import: 'default',
-});
+const unsupportedFiles = import.meta.glob(
+  ['../assets/hero/*.{gif,GIF,mov,MOV}', '../assets/gallery/*.{gif,GIF,mov,MOV}'],
+  { query: '?url', import: 'default' }
+);
+
+/** "hero" or "gallery": the folder a media file is in. */
+const folderOf = (path: string) => (path.includes('/assets/gallery/') ? 'gallery' : 'hero');
 
 interface HeroFrontmatter {
   captions?: Record<string, string>;
@@ -38,6 +46,8 @@ interface CuratedBase {
   fileName: string;
   caption: string;
   focus: string;
+  /** In src/assets/hero/, so it also plays in the hero slideshow. */
+  inHero: boolean;
 }
 
 export type CuratedItem =
@@ -63,7 +73,7 @@ function warnAboutUnmatchedKeys(contentFile: string, settings: Record<string, Re
   for (const [setting, entries] of Object.entries(settings)) {
     for (const key of Object.keys(entries)) {
       if (!fileNames.has(key)) {
-        warnOnce(`⚠ ${contentFile}: ${setting} for "${key}" doesn't match any file in src/assets/hero/`);
+        warnOnce(`⚠ ${contentFile}: ${setting} for "${key}" doesn't match any file in src/assets/hero/ or src/assets/gallery/`);
       }
     }
   }
@@ -84,7 +94,7 @@ function warnAboutTranslations() {
 
 function warnAboutUnsupportedFiles() {
   for (const path of Object.keys(unsupportedFiles)) {
-    warnOnce(`⚠ src/assets/hero/${fileNameOf(path)} is skipped: convert it to .mp4 to include it`);
+    warnOnce(`⚠ src/assets/${folderOf(path)}/${fileNameOf(path)} is skipped: convert it to .mp4 to include it`);
   }
 }
 
@@ -97,14 +107,16 @@ export async function getCuratedItems(locale: Locale = defaultLocale): Promise<C
   warnAboutTranslations();
   warnAboutUnsupportedFiles();
 
-  const videoBaseNames = new Set(Object.keys(videoFiles).map((p) => baseNameOf(fileNameOf(p))));
+  // A still frame belongs to the video with the same name in the same folder.
+  const videoKey = (path: string) => `${folderOf(path)}/${baseNameOf(fileNameOf(path))}`;
+  const videoKeys = new Set(Object.keys(videoFiles).map(videoKey));
   const posters = new Map<string, ImageMetadata>();
   const items: CuratedItem[] = [];
 
   for (const [path, mod] of Object.entries(imageFiles)) {
     const fileName = fileNameOf(path);
-    if (videoBaseNames.has(baseNameOf(fileName))) {
-      posters.set(baseNameOf(fileName), mod.default);
+    if (videoKeys.has(videoKey(path))) {
+      posters.set(videoKey(path), mod.default);
       continue;
     }
     items.push({
@@ -113,6 +125,7 @@ export async function getCuratedItems(locale: Locale = defaultLocale): Promise<C
       image: mod.default,
       caption: captions[fileName] ?? '',
       focus: focus[fileName] ?? 'center',
+      inHero: folderOf(path) === 'hero',
     });
   }
 
@@ -122,10 +135,18 @@ export async function getCuratedItems(locale: Locale = defaultLocale): Promise<C
       type: 'video',
       fileName,
       videoSrc: url,
-      poster: posters.get(baseNameOf(fileName)),
+      poster: posters.get(videoKey(path)),
       caption: captions[fileName] ?? '',
       focus: focus[fileName] ?? 'center',
+      inHero: folderOf(path) === 'hero',
     });
+  }
+
+  // Captions are keyed by file name, so the same name in both folders would share one.
+  const seen = new Set<string>();
+  for (const item of items) {
+    if (seen.has(item.fileName)) warnOnce(`⚠ ${item.fileName} is in both src/assets/hero/ and src/assets/gallery/: rename one`);
+    seen.add(item.fileName);
   }
 
   return items.sort((a, b) => a.fileName.localeCompare(b.fileName));
@@ -138,9 +159,9 @@ export type HeroSlide =
   | { type: 'image'; src: string; srcset: string; caption: string; focus: string }
   | { type: 'video'; src: string; poster?: string; caption: string; focus: string };
 
-/** Full-screen background versions for the hero slideshow. */
+/** Full-screen background versions for the hero slideshow (src/assets/hero/ only). */
 export async function getHeroSlides(locale: Locale = defaultLocale): Promise<HeroSlide[]> {
-  const items = await getCuratedItems(locale);
+  const items = (await getCuratedItems(locale)).filter((item) => item.inHero);
   return Promise.all(
     items.map(async (item): Promise<HeroSlide> => {
       const { caption, focus } = item;
@@ -189,7 +210,7 @@ export type GalleryItem =
       alt: string;
     };
 
-/** Thumbnail and full-size versions for the gallery page. */
+/** Thumbnail and full-size versions for the gallery page (both folders). */
 export async function getGalleryItems(locale: Locale = defaultLocale): Promise<GalleryItem[]> {
   const items = await getCuratedItems(locale);
   return Promise.all(
