@@ -17,7 +17,7 @@ areas:
       Phytoplankton drift in water that is constantly stirred, stretched and mixed by currents, eddies and fronts. We study how this motion shapes where plankton grow, how blooms begin and end, and why plankton are spread in patches rather than evenly.
 
       Much of this work takes a Lagrangian view: following water parcels in satellite data to separate physical transport from biological change. With it we have shown how eddies and transport barriers mould chlorophyll patterns, how the dispersion of nutrient-rich patches can enhance blooms in nutrient-poor waters, and how submesoscale stirring intensifies winter blooms in the Eastern Mediterranean. Recent work uses high-resolution measurements across ocean basins, together with models, to ask what controls plankton patchiness, and finds that it differs from the patchiness of physical properties.
-    photos: ["04-phytoplankton.png", "02-water-sampling.jpg"]
+    photos: ["04-phytoplankton.png"]
     topics:
       - "Global patterns of plankton patchiness"
       - "Lagrangian study of phytoplankton patch dynamics"
@@ -56,7 +56,7 @@ areas:
       - "Identification of emerging patterns in multidisciplinary oceanic datasets"
   - id: sml
     title: "The sea surface microlayer (SML): from dynamics to variability patterns"
-    photos: ["01-48hrs-field-campaign.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
+    photos: ["01-48hrs-field-campaign.jpg", "02-water-sampling.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
     overview: |
       The sea surface microlayer is the thin uppermost layer of the ocean, at its boundary with the atmosphere. We study how ocean circulation affects its physical and chemical properties, and how these vary across space and time.
 
