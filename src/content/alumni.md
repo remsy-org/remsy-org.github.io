@@ -16,6 +16,7 @@ alumni:
     photo: "/images/team/shlomit-sharoni.jpg"
     position: "Postdoc researcher"
   - name: "Dr. Dror Malul"
+    photo: "/images/team/dror-malul.jpg"
     position: "Postdoc researcher"
   - name: "Dr. Hadar Berman"
     photo: "/images/team/hadar-berman.jpg"
