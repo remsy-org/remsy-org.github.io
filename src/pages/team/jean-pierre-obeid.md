@@ -6,7 +6,7 @@ description: PhD Student
 role: phd-student
 research_topics: [sml]
 research: Optical sensing of the sea surface microlayer
-advisor: Jointly supervised with Dr. Atef Shalabaney
+advisor: Jointly supervised with Dr. Atef Shalabney
 email: jeanp.obeid@gmail.com
 photo: /images/team/jean-pierre-obeid.jpg
 author: Marine Remote Sensing Lab
