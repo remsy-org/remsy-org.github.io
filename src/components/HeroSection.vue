@@ -80,7 +80,8 @@
         :key="current"
         class="absolute bottom-8 end-4 md:end-8 z-10 max-w-[60vw] text-end text-sm text-white/85 hero-text-shadow"
       >
-        {{ currentCaption }}
+        <a v-if="currentCaptionLink" :href="currentCaptionLink" class="underline decoration-white/40 underline-offset-2 hover:text-white hover:decoration-white">{{ currentCaption }}</a>
+        <template v-else>{{ currentCaption }}</template>
       </p>
     </Transition>
 
@@ -103,8 +104,8 @@ interface HeroData {
 }
 
 type HeroSlide =
-  | { type: 'image'; src: string; srcset: string; caption: string; focus: string }
-  | { type: 'video'; src: string; poster?: string; caption: string; focus: string };
+  | { type: 'image'; src: string; srcset: string; caption: string; captionLink?: string; focus: string }
+  | { type: 'video'; src: string; poster?: string; caption: string; captionLink?: string; focus: string };
 
 const props = withDefaults(defineProps<{
   heroData?: HeroData;
@@ -134,6 +135,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let navigation = 0;
 
 const currentCaption = computed(() => props.slides[current.value]?.caption ?? '');
+const currentCaptionLink = computed(() => props.slides[current.value]?.captionLink);
 
 function setVideoRef(index: number, el: unknown) {
   videoEls[index] = (el as HTMLVideoElement | null) ?? null;

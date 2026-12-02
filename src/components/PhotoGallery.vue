@@ -57,7 +57,8 @@
           />
         </button>
         <figcaption v-if="item.caption" class="mt-2 text-sm text-gray-600">
-          {{ item.caption }}
+          <a v-if="item.captionLink" :href="item.captionLink" class="underline decoration-gray-300 underline-offset-2 hover:text-blue-600 hover:decoration-blue-400">{{ item.caption }}</a>
+          <template v-else>{{ item.caption }}</template>
         </figcaption>
       </figure>
     </div>
@@ -130,7 +131,8 @@
         </div>
 
         <p class="px-4 py-4 min-h-[3.5rem] text-center text-white/90">
-          {{ active.caption }}
+          <a v-if="active.captionLink" :href="active.captionLink" class="underline decoration-white/40 underline-offset-2 hover:text-white hover:decoration-white">{{ active.caption }}</a>
+          <template v-else>{{ active.caption }}</template>
         </p>
       </div>
     </Transition>
@@ -151,6 +153,7 @@ type GalleryItem =
       width: number;
       height: number;
       caption: string;
+      captionLink?: string;
       alt: string;
     }
   | {
@@ -160,6 +163,7 @@ type GalleryItem =
       width?: number;
       height?: number;
       caption: string;
+      captionLink?: string;
       alt: string;
     };
 

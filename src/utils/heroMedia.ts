@@ -38,6 +38,7 @@ const unsupportedFiles = import.meta.glob(
 const folderOf = (path: string) => (path.includes('/assets/gallery/') ? 'gallery' : 'hero');
 
 interface PhotosFrontmatter {
+  links?: Record<string, string>;
   captions?: Record<string, string>;
   focus?: Record<string, string>;
 }
@@ -45,6 +46,8 @@ interface PhotosFrontmatter {
 interface CuratedBase {
   fileName: string;
   caption: string;
+  /** Where the caption links to, if anywhere (links: in photos.md). */
+  captionLink?: string;
   focus: string;
   /** In src/assets/hero/, so it also plays in the hero slideshow. */
   inHero: boolean;
@@ -100,10 +103,10 @@ function warnAboutUnsupportedFiles() {
 
 export async function getCuratedItems(locale: Locale = defaultLocale): Promise<CuratedItem[]> {
   const english = getContent<PhotosFrontmatter>('photos');
-  const { focus = {} } = english;
+  const { focus = {}, links = {} } = english;
   const { captions = {} } = getContent<PhotosFrontmatter>('photos', locale);
 
-  warnAboutUnmatchedKeys('photos.md', { caption: english.captions ?? {}, focus });
+  warnAboutUnmatchedKeys('photos.md', { caption: english.captions ?? {}, link: links, focus });
   warnAboutTranslations();
   warnAboutUnsupportedFiles();
 
@@ -124,6 +127,7 @@ export async function getCuratedItems(locale: Locale = defaultLocale): Promise<C
       fileName,
       image: mod.default,
       caption: captions[fileName] ?? '',
+      captionLink: links[fileName],
       focus: focus[fileName] ?? 'center',
       inHero: folderOf(path) === 'hero',
     });
@@ -137,6 +141,7 @@ export async function getCuratedItems(locale: Locale = defaultLocale): Promise<C
       videoSrc: url,
       poster: posters.get(videoKey(path)),
       caption: captions[fileName] ?? '',
+      captionLink: links[fileName],
       focus: focus[fileName] ?? 'center',
       inHero: folderOf(path) === 'hero',
     });
@@ -156,20 +161,20 @@ const altFor = (item: CuratedItem) =>
   item.caption || baseNameOf(item.fileName).replace(/^\d+-/, '').replace(/[-_]+/g, ' ');
 
 export type HeroSlide =
-  | { type: 'image'; src: string; srcset: string; caption: string; focus: string }
-  | { type: 'video'; src: string; poster?: string; caption: string; focus: string };
+  | { type: 'image'; src: string; srcset: string; caption: string; captionLink?: string; focus: string }
+  | { type: 'video'; src: string; poster?: string; caption: string; captionLink?: string; focus: string };
 
 /** Full-screen background versions for the hero slideshow (src/assets/hero/ only). */
 export async function getHeroSlides(locale: Locale = defaultLocale): Promise<HeroSlide[]> {
   const items = (await getCuratedItems(locale)).filter((item) => item.inHero);
   return Promise.all(
     items.map(async (item): Promise<HeroSlide> => {
-      const { caption, focus } = item;
+      const { caption, captionLink, focus } = item;
       if (item.type === 'video') {
         const poster = item.poster
           ? (await getImage({ src: item.poster, width: 1600, format: 'webp' })).src
           : undefined;
-        return { type: 'video', src: item.videoSrc, poster, caption, focus };
+        return { type: 'video', src: item.videoSrc, poster, caption, captionLink, focus };
       }
       const optimized = await getImage({
         src: item.image,
@@ -182,6 +187,7 @@ export async function getHeroSlides(locale: Locale = defaultLocale): Promise<Her
         src: optimized.src,
         srcset: optimized.srcSet.attribute,
         caption,
+        captionLink,
         focus,
       };
     })
@@ -198,6 +204,7 @@ export type GalleryItem =
       width: number;
       height: number;
       caption: string;
+      captionLink?: string;
       alt: string;
     }
   | {
@@ -207,12 +214,13 @@ export type GalleryItem =
       width?: number;
       height?: number;
       caption: string;
+      captionLink?: string;
       alt: string;
     };
 
 /** Thumbnail and full-size versions of one photo or video, for the gallery viewer. */
 async function toGalleryItem(item: CuratedItem): Promise<GalleryItem> {
-  const { caption } = item;
+  const { caption, captionLink } = item;
   const alt = altFor(item);
   if (item.type === 'video') {
     const poster = item.poster
@@ -225,6 +233,7 @@ async function toGalleryItem(item: CuratedItem): Promise<GalleryItem> {
       width: item.poster?.width,
       height: item.poster?.height,
       caption,
+      captionLink,
       alt,
     };
   }
@@ -242,6 +251,7 @@ async function toGalleryItem(item: CuratedItem): Promise<GalleryItem> {
     width: item.image.width,
     height: item.image.height,
     caption,
+    captionLink,
     alt,
   };
 }
