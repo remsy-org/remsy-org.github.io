@@ -40,6 +40,7 @@ export default {
     mscStudents: 'M.Sc. Students',
     viewDirectory: 'View Full Team Directory',
     directoryNote: 'Explore detailed profiles of all team members, students, and alumni',
+    alumni: 'Alumni',
     // Shown when a team member's file has no position in this language
     positions: {
       'principal-investigator': 'Principal Investigator',

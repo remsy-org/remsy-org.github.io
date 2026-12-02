@@ -1,0 +1,74 @@
+---
+// Former lab members (src/content/alumni.md), each with their joint publications with Yoav Lehahn
+// (the papers on this site that list them as an author).
+// Paper author lists link here (/team/alumni/#<id>) through src/utils/teamAuthors.ts.
+import Layout from '../../../layouts/Layout.astro';
+import Navigation from '../../../components/Navigation.vue';
+import Footer from '../../../components/Footer.vue';
+import { alumni, alumnusHref, linkTeamAuthors } from '../../../utils/teamAuthors';
+import { latestPublished } from '../../../utils/publications';
+
+const paperFiles = import.meta.glob('../../publications/*.md', { eager: true }) as Record<string, { frontmatter: Record<string, any> }>;
+const papers = latestPublished(
+  Object.entries(paperFiles).map(([path, file]) => ({
+    frontmatter: file.frontmatter,
+    href: `/publications/${path.split('/').pop()!.replace('.md', '')}`,
+  }))
+);
+
+const people = alumni.map((person) => ({
+  ...person,
+  initials: person.name.replace(/^(Prof\.|Dr\.)\s+/i, '').split(/\s+/).map((word) => word[0]).join(''),
+  papers: papers.filter((paper) =>
+    linkTeamAuthors(paper.frontmatter.authors ?? '').some((segment) => segment.href === alumnusHref(person))
+  ),
+}));
+---
+
+<Layout title="Alumni" description="Former members of Yoav Lehahn's research group">
+  <Navigation client:load path="/team/alumni/" />
+
+  <main class="pt-20 md:pt-24">
+    <div class="py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+      <div class="container-custom">
+        <a href="/team" class="text-sm font-medium text-blue-600 hover:text-blue-800">&larr; Team</a>
+        <h1 class="mt-4 text-4xl md:text-5xl font-bold text-gray-900 text-center heading-hero">Alumni</h1>
+      </div>
+    </div>
+
+    <div class="container-custom py-12">
+      <div class="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+        {people.map((person) => (
+          <article id={person.id} class="scroll-mt-28 rounded-xl bg-gray-50 p-6 target:ring-2 target:ring-blue-400">
+            <div class="flex items-center gap-4">
+              <div class="flex w-16 h-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-400 to-slate-600 text-white text-lg font-bold">
+                {person.initials}
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold text-gray-900 heading-card">{person.name}</h2>
+                {person.position && <p class="text-sm font-medium text-blue-600 text-body">{person.position}</p>}
+                {person.advisor && <p class="text-xs text-gray-500 mt-0.5 text-body">{person.advisor}</p>}
+              </div>
+            </div>
+
+            {person.papers.length > 0 && (
+              <div class="mt-5">
+                <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Joint publications with Yoav Lehahn</h3>
+                <ul class="space-y-2">
+                  {person.papers.map((paper) => (
+                    <li class="text-sm text-body">
+                      <a href={paper.href} class="text-gray-800 hover:text-blue-600">{paper.frontmatter.title}</a>
+                      <span class="text-gray-500"> · {paper.frontmatter.journal}, {paper.frontmatter.year}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

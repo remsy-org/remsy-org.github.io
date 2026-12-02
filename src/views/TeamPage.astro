@@ -6,6 +6,7 @@ import Navigation from '../components/Navigation.vue';
 import Footer from '../components/Footer.vue';
 import { getStrings, type Locale } from '../i18n';
 import { localizeMember } from '../utils/team';
+import { alumni, alumnusHref } from '../utils/teamAuthors';
 
 interface Props {
   locale: Locale;
@@ -16,18 +17,10 @@ const t = getStrings(locale);
 
 // Get all team member markdown files using import.meta.glob
 const teamMemberModules = import.meta.glob('../pages/team/*.md', { eager: true });
-const alumniModules = import.meta.glob('../pages/team/alumni/*.md', { eager: true });
 
 // Convert to array format similar to Astro.glob
 const teamMembers = Object.entries(teamMemberModules).map(([filepath, module]) => ({
   frontmatter: localizeMember(module.frontmatter, locale),
-  url: filepath.replace('../pages', '').replace('.md', ''),
-  file: filepath,
-  Content: module.Content
-}));
-
-const alumni = Object.entries(alumniModules).map(([filepath, module]) => ({
-  frontmatter: module.frontmatter,
   url: filepath.replace('../pages', '').replace('.md', ''),
   file: filepath,
   Content: module.Content
@@ -158,16 +151,21 @@ const staff = teamMembers.filter(member =>
         </section>
       )}
 
-      <!-- Alumni Link -->
-      {alumni.length === 0 && (
-        <section class="text-center py-12">
-          <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-2xl p-8 max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold mb-4" style="font-family: var(--font-heading); font-weight: 800; letter-spacing: 2px; text-transform: uppercase;">Alumni Network</h2>
-            <p class="text-xl mb-6">200+ graduates working worldwide in academia, government, and industry</p>
-            <a href="/team/alumni" class="inline-block bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
-              View Alumni Directory →
-            </a>
-          </div>
+      <!-- Alumni (src/content/alumni.md); each links to their entry, with their publications -->
+      {alumni.length > 0 && (
+        <section class="max-w-5xl mx-auto">
+          <h2 class="text-2xl font-bold text-gray-900 mb-6 heading-subsection">{t.team.alumni}</h2>
+          <!-- Names and positions are in English -->
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" lang="en" dir="ltr">
+            {alumni.map((person) => (
+              <li>
+                <a href={alumnusHref(person)} class="block rounded-lg bg-gray-50 px-4 py-3 hover:bg-gray-100 transition-colors group">
+                  <span class="block font-semibold text-gray-900 group-hover:text-blue-600">{person.name}</span>
+                  <span class="block text-sm text-gray-500">{person.position}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </div>

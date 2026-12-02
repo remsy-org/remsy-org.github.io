@@ -40,6 +40,7 @@ const he: typeof en = {
     mscStudents: 'סטודנטים לתואר שני',
     viewDirectory: 'לכל חברי הצוות',
     directoryNote: 'פרופילים מפורטים של חברי הצוות, הסטודנטים והבוגרים',
+    alumni: 'בוגרים',
     positions: {
       'principal-investigator': 'חוקר ראשי',
       'lab-manager': 'מנהל/ת מעבדה',
