@@ -163,9 +163,13 @@ const staff = teamMembers.filter(member =>
               <a href={alumnusHref(person)} class="block group">
                 <div class="bg-gradient-to-br from-slate-50 to-gray-100 rounded-xl p-6 hover:shadow-md transition-all duration-300" style="border-top: 3px solid #94a3b8;">
                   <div class="flex items-center space-x-4">
-                    <div class="w-24 h-24 shrink-0 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center text-white font-bold">
-                      {person.name.replace(/^(Prof\.|Dr\.)\s+/i, '').split(/\s+/).map((word) => word[0]).join('')}
-                    </div>
+                    {person.photo ? (
+                      <img src={person.photo} alt={person.name} loading="lazy" class="w-24 h-24 shrink-0 rounded-full object-cover" />
+                    ) : (
+                      <div class="w-24 h-24 shrink-0 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center text-white font-bold">
+                        {person.name.replace(/^(Prof\.|Dr\.)\s+/i, '').split(/\s+/).map((word) => word[0]).join('')}
+                      </div>
+                    )}
                     <!-- Names and positions are in English -->
                     <div class="flex-1" lang="en" dir="auto">
                       <h3 class="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors" style="font-family: var(--font-heading); font-weight: 600; letter-spacing: 0.3px;">

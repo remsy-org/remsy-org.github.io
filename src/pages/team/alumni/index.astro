@@ -41,9 +41,13 @@ const people = alumni.map((person) => ({
         {people.map((person) => (
           <article id={person.id} class="scroll-mt-28 rounded-xl bg-gray-50 p-6 target:ring-2 target:ring-blue-400">
             <div class="flex items-center gap-4">
-              <div class="flex w-16 h-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-400 to-slate-600 text-white text-lg font-bold">
-                {person.initials}
-              </div>
+              {person.photo ? (
+                <img src={person.photo} alt={person.name} loading="lazy" class="w-16 h-16 shrink-0 rounded-full object-cover" />
+              ) : (
+                <div class="flex w-16 h-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-400 to-slate-600 text-white text-lg font-bold">
+                  {person.initials}
+                </div>
+              )}
               <div>
                 <h2 class="text-lg font-semibold text-gray-900 heading-card">{person.name}</h2>
                 {person.position && <p class="text-sm font-medium text-blue-600 text-body">{person.position}</p>}

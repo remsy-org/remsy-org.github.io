@@ -43,6 +43,7 @@ export interface Alumnus {
   name: string;
   position?: string;
   advisor?: string;
+  photo?: string;
   bylines?: string[];
   /** Anchor of their entry on the alumni page, e.g. "patrick-gray". */
   id: string;
