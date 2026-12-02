@@ -56,7 +56,7 @@ areas:
       - "Identification of emerging patterns in multidisciplinary oceanic datasets"
   - id: sml
     title: "The sea surface microlayer (SML): from dynamics to variability patterns"
-    photos: ["01-48hrs-field-campaign.jpg", "02-water-sampling.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
+    photos: ["01-48hrs-field-campaign.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
     overview: |
       The sea surface microlayer is the thin uppermost layer of the ocean, at its boundary with the atmosphere. We study how ocean circulation affects its physical and chemical properties, and how these vary across space and time.
 
