@@ -8,6 +8,7 @@ import ResearchIcon from '../../components/ResearchIcon.vue';
 import PublicationItem from '../../components/PublicationItem.astro';
 import PhotoGallery from '../../components/PhotoGallery.vue';
 import { getGalleryItemsNamed } from '../../utils/heroMedia';
+import { youtubeVideos, type VideoEntry } from '../../utils/youtube';
 import { lookOf } from '../../components/researchLooks';
 import { getContent } from '../../i18n/content';
 import { latestPublished } from '../../utils/publications';
@@ -18,6 +19,7 @@ interface Area {
   topics: string[];
   overview?: string;
   photos?: string[];
+  videos?: VideoEntry[];
 }
 
 export function getStaticPaths() {
@@ -51,6 +53,11 @@ const people = Object.entries(teamFiles)
 // Photos by file name, from src/assets/hero/ or src/assets/gallery/, with their captions
 const photos = await getGalleryItemsNamed(area.photos ?? [], undefined, (name) =>
   console.warn(`⚠ research.md: photo "${name}" for ${area.id} isn't in src/assets/hero/ or src/assets/gallery/`)
+);
+
+// YouTube videos, played on the page
+const videos = youtubeVideos(area.videos, (link) =>
+  console.warn(`⚠ research.md: "${link}" under videos: for ${area.id} isn't a YouTube video link`)
 );
 
 const paragraphs = (area.overview ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
@@ -115,6 +122,22 @@ const counts = [
       {photos.length > 0 && (
         <section>
           <PhotoGallery client:visible items={photos} layout="row" />
+        </section>
+      )}
+
+      {videos.length > 0 && (
+        <section class={`grid gap-6 ${videos.length > 1 ? 'md:grid-cols-2' : ''}`}>
+          {videos.map((video) => (
+            <figure>
+              <div class="aspect-video overflow-hidden rounded-xl bg-gray-900">
+                <iframe src={video.embedUrl} title={video.caption || `${area.title} video`} loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+                        class="w-full h-full border-0"></iframe>
+              </div>
+              {video.caption && <figcaption class="mt-2 text-sm text-gray-500 text-body">{video.caption}</figcaption>}
+            </figure>
+          ))}
         </section>
       )}
 

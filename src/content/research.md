@@ -8,6 +8,11 @@ intro: "We integrate in-situ data with remote-sensing observations from satellit
 # Each area's page also uses these optional fields:
 #   overview: the page's opening text; separate paragraphs with a blank line.
 #   photos:   file names from src/assets/hero/ or src/assets/gallery/, shown as a strip.
+#   videos:   YouTube links, played on the page after the photos. A caption is optional:
+#               videos:
+#                 - "https://youtu.be/VIDEO_ID"
+#                 - url: "https://www.youtube.com/watch?v=VIDEO_ID"
+#                   caption: "What the video shows"
 # Papers and team members appear on an area's page when their file lists the
 # area's id in `research_topics:`.
 areas:
