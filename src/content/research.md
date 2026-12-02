@@ -65,7 +65,7 @@ areas:
       - "Development and implementation of remote sensing approaches"
       - "Quantification of spatiotemporal variability patterns"
   - id: inland
-    title: "Ecology of Israel's inland water bodies"
+    title: "Ecology dynamics of inland water bodies"
     overview: |
       Israel's lakes and reservoirs, with Lake Kinneret the largest among them, are key freshwater resources. We study the ecology and dynamics of these water bodies, and how their ecosystems respond to changing weather conditions.
 
