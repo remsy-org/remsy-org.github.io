@@ -38,12 +38,15 @@ const papers = latestPublished(
     .map(([path, file]) => ({ frontmatter: file.frontmatter, href: path.replace('../', '/').replace('.md', '') })),
 );
 
-// Team members tagged with this area: the PI first, then by name
+// Team members tagged with this area: the PI, then PhD students, then M.Sc. students
+// (anyone else after them), each group by name
+const ROLE_ORDER = ['principal-investigator', 'phd-student', 'msc-student'];
+const roleRank = (role: string) => (ROLE_ORDER.includes(role) ? ROLE_ORDER.indexOf(role) : ROLE_ORDER.length);
 const teamFiles = import.meta.glob('../team/*.md', { eager: true }) as Record<string, { frontmatter: Record<string, any> }>;
 const people = Object.entries(teamFiles)
   .filter(([, file]) => taggedWith(file.frontmatter))
   .map(([path, file]) => ({ ...file.frontmatter, href: `/team/${path.split('/').pop()!.replace('.md', '')}/` }))
-  .sort((a, b) => Number(b.role === 'principal-investigator') - Number(a.role === 'principal-investigator') || a.title.localeCompare(b.title));
+  .sort((a, b) => roleRank(a.role) - roleRank(b.role) || a.title.localeCompare(b.title));
 
 // Photos by file name, from src/assets/hero/ or src/assets/gallery/, with their captions
 const photos = await getGalleryItemsNamed(area.photos ?? [], undefined, (name) =>
