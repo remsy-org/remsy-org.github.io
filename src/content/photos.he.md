@@ -9,4 +9,5 @@ captions:
   04-phytoplankton.png: "כתם פלנקטון בצפון האוקיינוס השקט"
   06-jellyfish.jpg: "להקת מדוזות · צילום: ח. נתיב"
   07-jellyfish-trajectories.mp4: "מסלולי מדוזות במעקב בסרטון רחפן · Malul et al. 2024, Video S2 (CC BY 4.0)"
+  Figure2N.png: "כלורופיל (לוויין) וורטיסיטי ממודל בקיץ ובחורף במזרח הים התיכון · Fadida et al. 2026"
 ---

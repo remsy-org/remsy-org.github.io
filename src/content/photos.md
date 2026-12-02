@@ -20,12 +20,14 @@ captions:
   04-phytoplankton.png: "A North Pacific plankton patch"
   06-jellyfish.jpg: "Jellyfish swarm · Photo: H. Nativ"
   07-jellyfish-trajectories.mp4: "Jellyfish trajectories tracked in drone video · Malul et al. 2024, Video S2 (CC BY 4.0)"
+  Figure2N.png: "Summer and winter chlorophyll (satellite) and modeled vorticity in the Eastern Mediterranean · Fadida et al. 2026"
 
 # Optional: a page the caption links to, e.g. the paper a figure comes from
 # (a page on this site, like /publications/<file name without .md>, or a full https:// link).
 links:
   04-phytoplankton.png: "/publications/2017-dispersion-dilution-enhances-phytoplankton"
   07-jellyfish-trajectories.mp4: "/publications/2024-directional-swimming-patterns-in-jellyfish-aggregations"
+  Figure2N.png: "/publications/2026-coastal-to-offshore-submesoscale-horizontal-stirring-enhances-wintertime-phytoplankton-blooms"
 
 # Optional: which part of the photo to keep when it's cropped to fit the screen
 # (useful for portrait photos). "center 30%" keeps the area 30% from the top;
