@@ -1,3 +1,30 @@
+# Keep large files out of the repository. Git keeps every version of a file forever,
+# so a big file committed once stays in every clone even after it's replaced or deleted.
+#   - any file over 8 MB (compress videos first, or put long ones on YouTube)
+#   - images in public/ over 1 MB (they're served as-is, unlike src/assets/, which the
+#     build optimizes; resize them to about 800 px first)
+# To commit one anyway, on purpose: git commit --no-verify
+MAX_FILE=$((8 * 1024 * 1024))
+MAX_PUBLIC_IMAGE=$((1024 * 1024))
+too_big=$(git diff --cached --name-only --diff-filter=AM | while IFS= read -r file; do
+  size=$(git cat-file -s ":$file" 2>/dev/null) || continue
+  case "$file" in
+    public/*.jpg|public/*.jpeg|public/*.png|public/*.webp|public/*.JPG|public/*.JPEG|public/*.PNG|public/*.WEBP)
+      limit=$MAX_PUBLIC_IMAGE; hint="resize it to about 800 px (images in public/ aren't optimized)" ;;
+    *)
+      limit=$MAX_FILE; hint="compress it, or for a long video use YouTube (videos: in research.md)" ;;
+  esac
+  if [ "$size" -gt "$limit" ]; then
+    echo "  $file ($((size / 1024 / 1024)) MB): $hint"
+  fi
+done)
+if [ -n "$too_big" ]; then
+  echo "✗ These files are too large to commit:"
+  echo "$too_big"
+  echo "  (If it really has to go in: git commit --no-verify)"
+  exit 1
+fi
+
 # Regenerate the publication word clouds when their inputs are part of this commit.
 # Team pages only matter through their `title:`/`role:` lines (who counts as
 # current lab team), so other team-page edits don't trigger a regeneration.
