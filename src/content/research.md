@@ -34,7 +34,7 @@ areas:
       Jellyfish swarms affect marine and coastal environments worldwide and are of wide scientific, economic and public interest. Yet predicting where they go is limited by how little is known about how jellyfish move, and they are often treated as passive drifters.
 
       Following jellyfish in drone videos, we found that individuals in aggregations swim in distinct directions, away from the coast and against the surface waves, and we study how this swimming shapes their movement and distribution. To follow outbreaks over the years, we also use digital footprints, the sightings people share online, along with citizen science and expert field monitoring, to track jellyfish along Israel's Mediterranean coast.
-    photos: ["06-jellyfish.jpg"]
+    photos: ["06-jellyfish.jpg", "07-jellyfish-trajectories.mp4"]
     topics:
       - "Characterization of swimming patterns"
       - "Impact of swimming on movement"
