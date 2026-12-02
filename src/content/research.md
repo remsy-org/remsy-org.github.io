@@ -40,7 +40,7 @@ areas:
       The Eastern Mediterranean Sea is one of the most nutrient-poor seas in the world and one of the fastest-warming ocean regions. A sharp gradient separates its relatively productive coastal waters from the depleted open sea, and the exchange between the two shapes where nutrients and biomass end up.
 
       We study this exchange and the processes behind it: coastal eddies and filaments that carry coastal water offshore, submesoscale stirring that strengthens winter blooms, and the seasonal and year-to-year changes in nutrients, phytoplankton and microbial communities. The work combines satellite observations with gliders, HF radar, research cruises and monthly time-series measurements off the Israeli coast, and extends to applied questions such as the impact of the 2021 oil spill on marine biodiversity.
-    photos: ["01-48hrs-field-campaign.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
+    photos: ["Figure2N.png"]
     topics:
       - "Connectivity between coastal and pelagic waters"
       - "Ecological impact of submesoscale horizontal stirring"
@@ -56,6 +56,7 @@ areas:
       - "Identification of emerging patterns in multidisciplinary oceanic datasets"
   - id: sml
     title: "The sea surface microlayer (SML): from dynamics to variability patterns"
+    photos: ["01-48hrs-field-campaign.jpg", "03-water-sampling.jpg", "00-vessel-sunset.jpg"]
     overview: |
       The sea surface microlayer is the thin uppermost layer of the ocean, at its boundary with the atmosphere. We study how ocean circulation affects its physical and chemical properties, and how these vary across space and time.
 

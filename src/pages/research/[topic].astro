@@ -119,8 +119,10 @@ const counts = [
       {photos.length > 0 && (
         <section class={`grid gap-4 ${photos.length === 1 ? '' : photos.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
           {photos.map((photo) => (
-            <Image src={photo} alt="" widths={[480, 960]} sizes="(min-width: 640px) 33vw, 100vw"
-                   class={`w-full ${photos.length === 1 ? 'h-80' : 'h-56'} object-cover rounded-xl`} />
+            <!-- A single image (often a figure) is shown whole; several are cropped to one height -->
+            <Image src={photo} alt="" widths={photos.length === 1 ? [960, 1600, 2400] : [480, 960]}
+                   sizes={photos.length === 1 ? '(min-width: 1280px) 1216px, 100vw' : '(min-width: 640px) 33vw, 100vw'}
+                   class={`w-full ${photos.length === 1 ? 'h-auto' : 'h-56 object-cover'} rounded-xl`} />
           ))}
         </section>
       )}
