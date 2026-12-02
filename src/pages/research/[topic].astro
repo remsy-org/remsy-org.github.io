@@ -1,13 +1,13 @@
 ---
 // One page per research area in src/content/research.md, at /research/<id>/.
 // Papers and team members appear here when their file lists the area's id in `research_topics:`.
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '../../components/Navigation.vue';
 import Footer from '../../components/Footer.vue';
 import ResearchIcon from '../../components/ResearchIcon.vue';
 import PublicationItem from '../../components/PublicationItem.astro';
+import PhotoGallery from '../../components/PhotoGallery.vue';
+import { getGalleryItemsNamed } from '../../utils/heroMedia';
 import { lookOf } from '../../components/researchLooks';
 import { getContent } from '../../i18n/content';
 import { latestPublished } from '../../utils/publications';
@@ -45,17 +45,10 @@ const people = Object.entries(teamFiles)
   .map(([path, file]) => ({ ...file.frontmatter, href: `/team/${path.split('/').pop()!.replace('.md', '')}/` }))
   .sort((a, b) => Number(b.role === 'principal-investigator') - Number(a.role === 'principal-investigator') || a.title.localeCompare(b.title));
 
-// Photos by file name, from src/assets/hero/ or src/assets/gallery/
-const galleryImages = import.meta.glob<{ default: ImageMetadata }>(
-  ['../../assets/hero/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', '../../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}'],
-  { eager: true },
+// Photos by file name, from src/assets/hero/ or src/assets/gallery/, with their captions
+const photos = await getGalleryItemsNamed(area.photos ?? [], undefined, (name) =>
+  console.warn(`⚠ research.md: photo "${name}" for ${area.id} isn't in src/assets/hero/ or src/assets/gallery/`)
 );
-const imagesByName = new Map(Object.entries(galleryImages).map(([path, mod]) => [path.split('/').pop(), mod.default]));
-const photos = (area.photos ?? []).flatMap((name) => {
-  const image = imagesByName.get(name);
-  if (!image) console.warn(`⚠ research.md: photo "${name}" for ${area.id} isn't in src/assets/hero/ or src/assets/gallery/`);
-  return image ? [image] : [];
-});
 
 const paragraphs = (area.overview ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const otherAreas = areas.filter((other) => other.id !== area.id);
@@ -117,13 +110,8 @@ const counts = [
       </section>
 
       {photos.length > 0 && (
-        <section class={`grid gap-4 ${photos.length === 1 ? '' : photos.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
-          {photos.map((photo) => (
-            <!-- A single image (often a figure) is shown whole; several are cropped to one height -->
-            <Image src={photo} alt="" widths={photos.length === 1 ? [960, 1600, 2400] : [480, 960]}
-                   sizes={photos.length === 1 ? '(min-width: 1280px) 1216px, 100vw' : '(min-width: 640px) 33vw, 100vw'}
-                   class={`w-full ${photos.length === 1 ? 'h-auto' : 'h-56 object-cover'} rounded-xl`} />
-          ))}
+        <section>
+          <PhotoGallery client:visible items={photos} layout="row" />
         </section>
       )}
 

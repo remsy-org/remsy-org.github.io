@@ -1,11 +1,16 @@
 <template>
   <div>
-    <!-- Masonry grid: photos keep their own shape, portrait ones are not cropped -->
-    <div class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+    <!-- Photos keep their own shape and are never cropped.
+         masonry: columns (the gallery page).
+         row: one row sharing a height, each photo at its own proportions, so a wide map
+              gets more of the row than a portrait photo (research topic pages). On phones
+              the photos stack; a lone portrait photo is kept from filling the screen. -->
+    <div :class="layout === 'row' ? 'flex flex-col sm:flex-row gap-4' : 'columns-1 sm:columns-2 lg:columns-3 gap-6'">
       <figure
         v-for="(item, i) in items"
         :key="item.type === 'video' ? item.videoSrc : item.thumbSrc"
-        class="mb-6 break-inside-avoid"
+        :class="layout === 'row' ? 'sm:[flex:var(--ratio)_1_0%] w-full mx-auto' : 'mb-6 break-inside-avoid'"
+        :style="layout === 'row' ? rowStyle(item) : undefined"
       >
         <button
           type="button"
@@ -158,9 +163,18 @@ type GalleryItem =
       alt: string;
     };
 
-const props = withDefaults(defineProps<{ items: GalleryItem[]; locale?: Locale }>(), {
-  locale: defaultLocale,
-});
+const props = withDefaults(
+  defineProps<{ items: GalleryItem[]; locale?: Locale; layout?: 'masonry' | 'row' }>(),
+  { locale: defaultLocale, layout: 'masonry' }
+);
+
+function rowStyle(item: GalleryItem) {
+  const ratio = item.width && item.height ? item.width / item.height : 16 / 9;
+  return {
+    '--ratio': String(ratio),
+    ...(props.items.length === 1 ? { maxWidth: `calc(75vh * ${ratio})` } : {}),
+  };
+}
 
 const t = computed(() => getStrings(props.locale));
 

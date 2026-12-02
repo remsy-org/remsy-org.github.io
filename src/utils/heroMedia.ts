@@ -210,43 +210,64 @@ export type GalleryItem =
       alt: string;
     };
 
+/** Thumbnail and full-size versions of one photo or video, for the gallery viewer. */
+async function toGalleryItem(item: CuratedItem): Promise<GalleryItem> {
+  const { caption } = item;
+  const alt = altFor(item);
+  if (item.type === 'video') {
+    const poster = item.poster
+      ? (await getImage({ src: item.poster, width: 1200, format: 'webp' })).src
+      : undefined;
+    return {
+      type: 'video',
+      videoSrc: item.videoSrc,
+      poster,
+      width: item.poster?.width,
+      height: item.poster?.height,
+      caption,
+      alt,
+    };
+  }
+  const [thumb, full] = await Promise.all([
+    getImage({ src: item.image, widths: [480, 800, 1200], format: 'webp' }),
+    getImage({ src: item.image, widths: [1600, 2400], format: 'webp' }),
+  ]);
+  return {
+    type: 'image',
+    thumbSrc: thumb.src,
+    thumbSrcset: thumb.srcSet.attribute,
+    fullSrc: full.src,
+    fullSrcset: full.srcSet.attribute,
+    // Already the displayed (EXIF-rotated) dimensions.
+    width: item.image.width,
+    height: item.image.height,
+    caption,
+    alt,
+  };
+}
+
 /** Thumbnail and full-size versions for the gallery page (both folders). */
 export async function getGalleryItems(locale: Locale = defaultLocale): Promise<GalleryItem[]> {
+  return Promise.all((await getCuratedItems(locale)).map(toGalleryItem));
+}
+
+/**
+ * The photos and videos with these file names, in this order (for research topic pages).
+ * A video's still frame (clip.jpg next to clip.mp4) stands for the video.
+ * `onMissing` is called with each name that matches no file.
+ */
+export async function getGalleryItemsNamed(
+  names: string[],
+  locale: Locale = defaultLocale,
+  onMissing: (name: string) => void = () => {}
+): Promise<GalleryItem[]> {
   const items = await getCuratedItems(locale);
-  return Promise.all(
-    items.map(async (item): Promise<GalleryItem> => {
-      const { caption } = item;
-      const alt = altFor(item);
-      if (item.type === 'video') {
-        const poster = item.poster
-          ? (await getImage({ src: item.poster, width: 1200, format: 'webp' })).src
-          : undefined;
-        return {
-          type: 'video',
-          videoSrc: item.videoSrc,
-          poster,
-          width: item.poster?.width,
-          height: item.poster?.height,
-          caption,
-          alt,
-        };
-      }
-      const [thumb, full] = await Promise.all([
-        getImage({ src: item.image, widths: [480, 800, 1200], format: 'webp' }),
-        getImage({ src: item.image, widths: [1600, 2400], format: 'webp' }),
-      ]);
-      return {
-        type: 'image',
-        thumbSrc: thumb.src,
-        thumbSrcset: thumb.srcSet.attribute,
-        fullSrc: full.src,
-        fullSrcset: full.srcSet.attribute,
-        // Already the displayed (EXIF-rotated) dimensions.
-        width: item.image.width,
-        height: item.image.height,
-        caption,
-        alt,
-      };
-    })
-  );
+  const found = names.flatMap((name) => {
+    const item =
+      items.find((candidate) => candidate.fileName === name) ??
+      items.find((candidate) => candidate.type === 'video' && baseNameOf(candidate.fileName) === baseNameOf(name));
+    if (!item) onMissing(name);
+    return item ? [item] : [];
+  });
+  return Promise.all(found.map(toGalleryItem));
 }
