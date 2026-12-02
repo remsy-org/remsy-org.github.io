@@ -3,13 +3,13 @@
     <!-- Photos keep their own shape and are never cropped.
          masonry: columns (the gallery page).
          row: one row sharing a height, each photo at its own proportions, so a wide map
-              gets more of the row than a portrait photo (research topic pages). On phones
-              the photos stack; a lone portrait photo is kept from filling the screen. -->
+              gets more of the row than a portrait photo (research topic pages). The row is
+              at most ROW_HEIGHT tall, so a few photos stay small. On phones they stack. -->
     <div :class="layout === 'row' ? 'flex flex-col sm:flex-row gap-4' : 'columns-1 sm:columns-2 lg:columns-3 gap-6'">
       <figure
         v-for="(item, i) in items"
         :key="item.type === 'video' ? item.videoSrc : item.thumbSrc"
-        :class="layout === 'row' ? 'sm:[flex:var(--ratio)_1_0%] w-full mx-auto' : 'mb-6 break-inside-avoid'"
+        :class="layout === 'row' ? 'w-full sm:[flex:var(--ratio)_1_0%] sm:max-w-[calc(var(--row-height)*var(--ratio))]' : 'mb-6 break-inside-avoid'"
         :style="layout === 'row' ? rowStyle(item) : undefined"
       >
         <button
@@ -168,12 +168,13 @@ const props = withDefaults(
   { locale: defaultLocale, layout: 'masonry' }
 );
 
+// Tallest a row gets: photos are scaled down to this height, never up past it, so a
+// topic with one or two photos shows them no bigger than a full row of four.
+const ROW_HEIGHT = '12.5rem';
+
 function rowStyle(item: GalleryItem) {
   const ratio = item.width && item.height ? item.width / item.height : 16 / 9;
-  return {
-    '--ratio': String(ratio),
-    ...(props.items.length === 1 ? { maxWidth: `calc(75vh * ${ratio})` } : {}),
-  };
+  return { '--ratio': String(ratio), '--row-height': ROW_HEIGHT };
 }
 
 const t = computed(() => getStrings(props.locale));
