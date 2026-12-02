@@ -4,7 +4,7 @@
 //
 //   strings/<path>            interface text   -> src/i18n/strings/<language>.json
 //   hero/<field>              hero text        -> src/content/hero.<language>.md
-//   hero/captions/<file>      photo captions   -> src/content/hero.<language>.md
+//   photos/captions/<file>    photo captions   -> src/content/photos.<language>.md
 //   research/intro, research/areas/<id>/title, research/areas/<id>/topics/<n>
 //                                              -> src/content/research.<language>.md
 //   contact/<field>, contact/address/<field>   -> src/content/contact.<language>.md
@@ -40,7 +40,7 @@ const GROUPS: Record<string, string> = {
   'strings/gallery': 'Gallery page',
   'strings/footer': 'Footer',
   hero: 'Home page: title and tagline',
-  'hero/captions': 'Photo captions',
+  'photos/captions': 'Photo captions',
   research: 'Research areas',
   contact: 'Contact details',
 };
@@ -97,8 +97,10 @@ function contentTexts(locale: Locale): Map<string, string> {
 
   const hero = own('hero');
   for (const field of ['title', 'subtitle', 'tagline']) result.set(`hero/${field}`, hero[field] ?? '');
-  for (const [file, caption] of Object.entries<string>(hero.captions ?? {})) {
-    result.set(`hero/captions/${file}`, caption);
+
+  const photos = own('photos');
+  for (const [file, caption] of Object.entries<string>(photos.captions ?? {})) {
+    result.set(`photos/captions/${file}`, caption);
   }
 
   const research = own('research');

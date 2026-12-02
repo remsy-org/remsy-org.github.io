@@ -158,16 +158,21 @@ function resetToSite() {
 }
 resetToSite();
 
+// Photo captions used to be under hero/ (hero/captions/<file>); saved work and
+// files from before the move still use those ids.
+const currentId = (id: string) => id.replace(/^hero\/captions\//, 'photos/captions/');
+
 function apply(data: { translations?: Record<string, unknown>; reviewed?: unknown }) {
   let applied = 0;
-  for (const [id, text] of Object.entries(data.translations ?? {})) {
+  for (const [oldId, text] of Object.entries(data.translations ?? {})) {
+    const id = currentId(oldId);
     if (knownIds.has(id) && typeof text === 'string') {
       translations[id] = text;
       applied++;
     }
   }
   if (Array.isArray(data.reviewed)) {
-    const ids = new Set(data.reviewed);
+    const ids = new Set(data.reviewed.map((id) => (typeof id === 'string' ? currentId(id) : id)));
     for (const id of knownIds) reviewed[id] = ids.has(id);
   }
   return applied;

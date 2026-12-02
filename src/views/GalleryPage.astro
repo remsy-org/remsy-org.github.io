@@ -14,7 +14,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = getStrings(locale);
 
-// Same curated set as the homepage hero: src/assets/hero/ + captions in src/content/hero.md
+// The curated set: src/assets/hero/ and src/assets/gallery/, with captions in src/content/photos.md
 const items = await getGalleryItems(locale);
 ---
 

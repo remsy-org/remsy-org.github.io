@@ -44,7 +44,8 @@ The import **replaces** these files with what the export contains:
 | Texts in the file | Written to |
 |-------------------|------------|
 | `strings/...` (menus, buttons, headings) | `src/i18n/strings/ar.json` |
-| `hero/...` (home page title, tagline, photo captions) | `src/content/hero.ar.md` |
+| `hero/...` (home page title, subtitle, tagline) | `src/content/hero.ar.md` |
+| `photos/...` (photo captions) | `src/content/photos.ar.md` |
 | `research/...` (research intro, areas and topics) | `src/content/research.ar.md` |
 | `contact/...` (contact title, address, office hours) | `src/content/contact.ar.md` |
 | texts marked **Checked** | `src/i18n/reviewed/ar.json` |
@@ -52,7 +53,7 @@ The import **replaces** these files with what the export contains:
 Notes:
 
 - Because the files are replaced, edit Arabic text through the translation page, not by hand in these files. Otherwise the next import overwrites the hand edits. If you do edit by hand, deploy before the translator's next round, so the page starts from your edits.
-- Email and phone always come from `src/content/contact.md`. Image focus points always come from `src/content/hero.md`.
+- Email and phone always come from `src/content/contact.md`. Image focus points always come from `src/content/photos.md`.
 - Research areas are matched to `src/content/research.md` by `id`, and topics by their position. If you add, remove or reorder topics in English, the Arabic topics need to follow.
 - The import refuses files that weren't exported from the translation page.
 
@@ -69,7 +70,7 @@ The exported file is JSON:
   "translations": {
     "strings/nav/home": "الرئيسية",
     "hero/title": "…",
-    "hero/captions/<image file name>": "…",
+    "photos/captions/<image file name>": "…",
     "research/areas/plankton/title": "…",
     "research/areas/plankton/topics/0": "…",
     "contact/address/city": "…"

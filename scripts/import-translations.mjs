@@ -5,6 +5,7 @@
 //
 //   strings/...   -> src/i18n/strings/<language>.json
 //   hero/...      -> src/content/hero.<language>.md
+//   photos/...    -> src/content/photos.<language>.md
 //   research/...  -> src/content/research.<language>.md
 //   contact/...   -> src/content/contact.<language>.md
 //   reviewed ids  -> src/i18n/reviewed/<language>.json
@@ -50,9 +51,13 @@ if (!fs.existsSync(stringsFile)) {
   fail(`src/i18n/strings/${locale}.json doesn't exist: this language isn't set up for the translation tool.`);
 }
 
+// Photo captions used to be under hero/ (hero/captions/<file>); files exported
+// before the move still use those ids.
+const currentId = (id) => id.replace(/^hero\/captions\//, 'photos/captions/');
+
 const texts = Object.entries(data.translations)
   .filter(([id, text]) => typeof id === 'string' && typeof text === 'string')
-  .map(([id, text]) => [id.split('/'), text.trim()]);
+  .map(([id, text]) => [currentId(id).split('/'), text.trim()]);
 
 const isSafeKey = (key) => key !== '__proto__' && key !== 'constructor' && key !== 'prototype';
 
@@ -97,8 +102,9 @@ function writeContent(name, frontmatter, description) {
 fs.writeFileSync(stringsFile, JSON.stringify(tree(section('strings')), null, 2) + '\n');
 written.push(stringsFile);
 
-// Hero and photo captions
-writeContent('hero', tree(section('hero')), `Home page text and photo captions (${locale}).`);
+// Home page text, and photo captions
+writeContent('hero', tree(section('hero')), `Home page text (${locale}).`);
+writeContent('photos', tree(section('photos')), `Photo captions (${locale}).`);
 
 // Research areas: same ids and order as research.md. A missing topic is left empty,
 // and the site shows the English one in its place.
@@ -125,7 +131,9 @@ writeContent('contact', tree(section('contact')), `Contact details (${locale}).`
 if (Array.isArray(data.reviewed)) {
   const reviewedFile = rel('src/i18n/reviewed', `${locale}.json`);
   fs.mkdirSync(path.dirname(reviewedFile), { recursive: true });
-  const reviewed = data.reviewed.filter((id) => typeof id === 'string' && id in data.translations);
+  const reviewed = data.reviewed
+    .filter((id) => typeof id === 'string' && id in data.translations)
+    .map(currentId);
   fs.writeFileSync(reviewedFile, JSON.stringify(reviewed, null, 2) + '\n');
   written.push(reviewedFile);
 }

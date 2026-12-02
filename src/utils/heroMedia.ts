@@ -7,8 +7,8 @@ import { getContent } from '../i18n/content';
 //   src/assets/hero/     shown in the homepage hero slideshow and on the /gallery page
 //   src/assets/gallery/  shown on the /gallery page only (never in the hero)
 // Either folder's photos can also be used on research topic pages (photos: in research.md).
-// Captions and crop focus come from src/content/hero.md (keyed by filename);
-// translated captions come from hero.<locale>.md, falling back to English.
+// Captions and crop focus come from src/content/photos.md (keyed by filename);
+// translated captions come from photos.<locale>.md, falling back to English.
 //
 // Videos (.mp4/.webm) are used as-is, so they should be short, silent and compressed.
 // An image with the same name as a video (e.g. clip.mp4 + clip.jpg) is used as that
@@ -37,7 +37,7 @@ const unsupportedFiles = import.meta.glob(
 /** "hero" or "gallery": the folder a media file is in. */
 const folderOf = (path: string) => (path.includes('/assets/gallery/') ? 'gallery' : 'hero');
 
-interface HeroFrontmatter {
+interface PhotosFrontmatter {
   captions?: Record<string, string>;
   focus?: Record<string, string>;
 }
@@ -65,7 +65,7 @@ function warnOnce(message: string) {
 }
 
 // Captions and focus are matched by filename, so a renamed file silently loses them.
-// Point out entries in hero.md that no longer match any file (usually a rename or typo).
+// Point out entries in photos.md that no longer match any file (usually a rename or typo).
 function warnAboutUnmatchedKeys(contentFile: string, settings: Record<string, Record<string, string>>) {
   const fileNames = new Set(
     [...Object.keys(imageFiles), ...Object.keys(videoFiles)].map(fileNameOf)
@@ -79,8 +79,8 @@ function warnAboutUnmatchedKeys(contentFile: string, settings: Record<string, Re
   }
 }
 
-const translatedCaptions = import.meta.glob<{ frontmatter: HeroFrontmatter }>(
-  '../content/hero.*.md',
+const translatedCaptions = import.meta.glob<{ frontmatter: PhotosFrontmatter }>(
+  '../content/photos.*.md',
   { eager: true }
 );
 
@@ -99,11 +99,11 @@ function warnAboutUnsupportedFiles() {
 }
 
 export async function getCuratedItems(locale: Locale = defaultLocale): Promise<CuratedItem[]> {
-  const english = getContent<HeroFrontmatter>('hero');
+  const english = getContent<PhotosFrontmatter>('photos');
   const { focus = {} } = english;
-  const { captions = {} } = getContent<HeroFrontmatter>('hero', locale);
+  const { captions = {} } = getContent<PhotosFrontmatter>('photos', locale);
 
-  warnAboutUnmatchedKeys('hero.md', { caption: english.captions ?? {}, focus });
+  warnAboutUnmatchedKeys('photos.md', { caption: english.captions ?? {}, focus });
   warnAboutTranslations();
   warnAboutUnsupportedFiles();
 

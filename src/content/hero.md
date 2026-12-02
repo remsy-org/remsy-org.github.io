@@ -3,25 +3,6 @@ title: "Remote Sensing of Marine Systems"
 subtitle: "Yoav Lehahn's research group at the Charney School of Marine Sciences (CSMS), University of Haifa"
 tagline: "A bird's eye view on processes and patterns in the marine environment"
 
-# Background slideshow (also shown on the /gallery page)
-# Every image and video in src/assets/hero/ is shown, in filename order (prefix with 01-, 02-, ...).
-# Photos for the gallery only (not the slideshow) go in src/assets/gallery/; the gallery
-# shows both folders together in filename order. These captions cover both folders.
-# Videos: short (under ~20 s), silent .mp4 files, ideally under ~5 MB. Convert GIFs to .mp4.
-#   A video plays to its end in the slideshow. To choose its still frame, add an image
-#   with the same name (clip.mp4 + clip.jpg); otherwise its first frame is used.
-# Captions are optional: key them by the file's name. Files without a caption show none.
-captions:
-  00-vessel-sunset.mp4: "48-hour field campaign"
-  01-48hrs-field-campaign.jpg: "48-hour field campaign"
-  02-water-sampling.jpg: "SML sampling cruise"
-  03-water-sampling.jpg: "SML sampling cruise"
-  04-phytoplankton.png: "Mapping a phytoplankton patch"
-  06-jellyfish.jpg: "Jellyfish swarm · Photo: H. Nativ"
-
-# Optional: which part of the photo to keep when it's cropped to fit the screen
-# (useful for portrait photos). "center 30%" keeps the area 30% from the top;
-# images not listed are centered.
-focus:
-  02-water-sampling.jpg: "center 30%"
+# The background slideshow shows every photo and video in src/assets/hero/.
+# Their captions, and how to add photos, are in photos.md.
 ---
