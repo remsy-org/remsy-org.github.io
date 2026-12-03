@@ -1,0 +1,46 @@
+---
+// The papers on this site that a lab member authored, newest first, for their team page.
+// A paper counts when its author list links to the member (src/utils/teamAuthors.ts:
+// surname plus first initial, or a name in their `bylines:`), so new papers appear by themselves.
+import { latestPublished } from '../utils/publications';
+
+interface Props {
+  /** The member's page address, e.g. /team/shai-efrati/ */
+  href: string;
+  /** For the PI, who is on every paper: link to the publications page instead of listing them all. */
+  all?: boolean;
+}
+
+const { href, all = false } = Astro.props;
+
+// Loaded only when the page renders: teamAuthors.ts reads every team page, and team pages
+// use this component (through MarkdownLayout), so a static import would be circular.
+const { linkTeamAuthors } = await import('../utils/teamAuthors');
+const { default: PublicationItem } = await import('./PublicationItem.astro');
+const paperFiles = import.meta.glob('../pages/publications/*.md') as Record<string, () => Promise<{ frontmatter: Record<string, any> }>>;
+const allPapers = await Promise.all(
+  Object.entries(paperFiles).map(async ([path, load]) => ({
+    frontmatter: (await load()).frontmatter,
+    href: `/publications/${path.split('/').pop()!.replace('.md', '')}`,
+  }))
+);
+const papers = all ? [] : latestPublished(allPapers).filter((paper) =>
+  linkTeamAuthors(paper.frontmatter.authors ?? '').some((segment) => segment.href === href)
+);
+---
+
+{all && (
+  <section class="mt-12 pt-8 border-t border-gray-200">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 heading-section">Publications</h2>
+    <a href="/publications" class="text-blue-600 hover:text-blue-800 font-medium">All the lab's publications &rarr;</a>
+  </section>
+)}
+
+{papers.length > 0 && (
+  <section class="mt-12 pt-8 border-t border-gray-200">
+    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 heading-section">Publications</h2>
+    <div class="space-y-8">
+      {papers.map((paper) => <PublicationItem paper={paper.frontmatter} href={paper.href} />)}
+    </div>
+  </section>
+)}
