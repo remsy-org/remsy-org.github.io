@@ -73,8 +73,6 @@ export default {
   },
   footer: {
     rights: 'All rights reserved.',
-    privacy: 'Privacy Policy',
-    terms: 'Terms of Use',
     accessibility: 'Accessibility',
   },
 };

@@ -19,8 +19,6 @@
           © {{ currentYear }} {{ t.site.brandTitle }}. {{ t.footer.rights }}
         </p>
         <div class="flex space-x-6">
-          <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors text-sm">{{ t.footer.privacy }}</a>
-          <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors text-sm">{{ t.footer.terms }}</a>
           <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors text-sm">{{ t.footer.accessibility }}</a>
         </div>
       </div>

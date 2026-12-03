@@ -72,8 +72,6 @@ const he: typeof en = {
   },
   footer: {
     rights: 'כל הזכויות שמורות.',
-    privacy: 'מדיניות פרטיות',
-    terms: 'תנאי שימוש',
     accessibility: 'נגישות',
   },
 };
