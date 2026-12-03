@@ -18,9 +18,7 @@
         <p class="text-sm text-gray-400 mb-4 md:mb-0 text-body">
           © {{ currentYear }} {{ t.site.brandTitle }}. {{ t.footer.rights }}
         </p>
-        <div class="flex space-x-6">
-          <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors text-sm">{{ t.footer.accessibility }}</a>
-        </div>
+        <a :href="localizePath('/accessibility', props.locale)" class="text-gray-400 hover:text-cyan-400 transition-colors text-sm">{{ t.footer.accessibility }}</a>
       </div>
     </div>
   </footer>
@@ -28,7 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { defaultLocale, getStrings, type Locale } from '../i18n';
+import { defaultLocale, getStrings, localizePath, type Locale } from '../i18n';
 
 const props = withDefaults(defineProps<{ locale?: Locale }>(), { locale: defaultLocale });
 const t = computed(() => getStrings(props.locale));

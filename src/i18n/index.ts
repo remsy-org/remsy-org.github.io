@@ -64,7 +64,7 @@ export function localizePath(path: string, locale: Locale = defaultLocale): stri
  * Pages not listed here (publications, team bios, ...) are English only; the
  * language switcher on them leads to the translated home page.
  */
-export const translatedPages = ['/', '/gallery', '/team'];
+export const translatedPages = ['/', '/gallery', '/team', '/accessibility'];
 
 /** Where the language switcher leads from `path` (an English address) to `locale`. */
 export function switchPath(path: string, locale: Locale): string {

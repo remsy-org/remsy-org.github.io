@@ -1,0 +1,66 @@
+---
+// The accessibility statement, in any language (see src/pages/accessibility.astro).
+// Its text is in src/content/accessibility.md (and .he.md); contact details come from contact.md.
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.vue';
+import Footer from '../components/Footer.vue';
+import { defaultLocale, getStrings, type Locale } from '../i18n';
+import { getContent, getOwnContent } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getStrings(locale);
+const page = getContent<Record<string, any>>('accessibility', locale);
+const contact = getContent<Record<string, any>>('contact', locale);
+// Without a translation the English text is shown, marked as English so it reads left to right.
+const translated = locale === defaultLocale || Object.keys(getOwnContent('accessibility', locale)).length > 0;
+const textLang = translated ? undefined : 'en';
+const textDir = translated ? undefined : 'ltr';
+---
+
+<Layout title={page.title} locale={locale} translatedPath="/accessibility">
+  <Navigation client:load locale={locale} path="/accessibility" />
+
+  <main class="pt-20 md:pt-24">
+    <div class="py-16 bg-gradient-to-br from-blue-50 to-cyan-50">
+      <div class="container-custom">
+        <h1 lang={textLang} dir={textDir} class="text-4xl md:text-5xl font-bold text-gray-900 text-center" style="font-family: var(--font-heading); font-weight: 900; letter-spacing: 2px; text-transform: uppercase;">{page.title}</h1>
+      </div>
+    </div>
+
+    <article lang={textLang} dir={textDir} class="container-custom py-12 text-gray-700 text-body">
+      <div class="max-w-3xl mx-auto">
+      <p class="text-lg mb-10">{page.intro}</p>
+
+      {page.sections?.map((section: { heading: string; items: string[] }) => (
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4 heading-subsection">{section.heading}</h2>
+          <ul class="list-disc ps-6 space-y-2">
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      ))}
+
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4 heading-subsection">{page.contactHeading}</h2>
+        <p class="mb-3">{page.contactText}</p>
+        <ul class="space-y-1">
+          {contact.email && (
+            <li>{t.contact.email}: <a href={`mailto:${contact.email}`} dir="ltr" class="text-blue-600 hover:underline">{contact.email}</a></li>
+          )}
+          {contact.phone && (
+            <li>{t.contact.phone}: <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} dir="ltr" class="text-blue-600 hover:underline">{contact.phone}</a></li>
+          )}
+        </ul>
+      </section>
+
+      {page.updated && <p class="text-sm text-gray-500">{page.updatedLabel} {page.updated}</p>}
+      </div>
+    </article>
+  </main>
+
+  <Footer locale={locale} />
+</Layout>
