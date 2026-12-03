@@ -13,6 +13,13 @@
   --font-body: 'Roboto Variable', Roboto, 'Heebo Variable', 'Noto Sans Arabic Variable', sans-serif;
 }
 
+/* Orbitron is wide: on the narrowest phones a single long word in a big heading
+   ("Publications", "submesoscale") can be wider than the screen. Break such a word
+   rather than let it widen the page, which pushes the menu button out of view. */
+:is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: break-word;
+}
+
 /* Right-to-left pages (Hebrew, Arabic): the extra letter spacing of the English
    headings looks off in Hebrew and breaks Arabic's joined letters. */
 [dir='rtl'] :is(h1, h2, h3, h4, h5, h6, .heading-hero, .heading-section, .heading-subsection,
